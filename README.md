@@ -1,49 +1,53 @@
-# Йети 2.0 (`yeti`) + `eti-motion`
+🌐 **English** | [Azərbaycanca](README.az.md) | [Русский](README.ru.md)
 
-**Йети** — это конвейер-скилл для Claude Code (и совместимых AI-агентов), который из одной команды собирает готовые анимированные ролики, сказки в стиле видеоигр, длинные истории с закадровой озвучкой и вертикальные промо-видео с говорящим ведущим.
+# Yeti 2.0 (`yeti`) + `eti-motion`
 
-В комплекте идёт обязательный скилл-режиссёр **`eti-motion`**, который отвечает за драматургию, раскадровку (`STORYBOARD.md`) с 3–5 вариантами на сцену, послойную анимацию, физику камеры и обязательный цикл проверки качества после первой сборки.
+**Yeti** is a production pipeline skill for Claude Code (and compatible AI coding agents) that turns a single prompt into finished animated videos, video-game-style fairy tales, long-form narrated survival/explainer stories, and vertical promo videos with a talking host.
+
+It ships together with **`eti-motion`**, a directing and motion-design skill that enforces storyboarding (`STORYBOARD.md`) with 3–5 options per scene, multi-layer parallax animation, spring camera physics, and a mandatory post-build quality review loop.
+
+> **Note on skill files:** The internal `SKILL.md` prompts and `yeti/references/` guides are written in Russian, while the output pipelines natively support bilingual **RU + EN** video and subtitle generation.
 
 ---
 
-## Что умеет скилл (4 режима)
+## Modes & Capabilities
 
-| Режим | Шаблон | Пример команды | Что выдаёт |
+| Mode | Template | Example Prompt | Output |
 |---|---|---|---|
-| **Сказка × 2D-игра** | `yeti/template/` | *«собери мультик по скиллу Йети: Колобок в стиле платформера»* | 2 полных ролика RU + EN (`1920×1080@60`), 3–4 смысловых рилса (`1080×1920@60`) и субтитры `.srt` |
-| **Сказка × кубический 3D** | `yeti/template-voxel/` (`three.js`) | *«Йети: Репка в стиле кубического мира»* | 3D-воксельный ролик RU + EN (`1920×1080@60`), рилсы и `.srt` |
-| **Рассказ голосом (герой + собака)** | `yeti/template-narrated/` | *«Йети: ролик про выживание &lt;катастрофа&gt; × &lt;место&gt;»* | Длинный ролик (`1920×1080@30`), вертикальный рилс `9:16`, `.srt` и обложка |
-| **Говорящий ведущий** | `yeti/extras/promo-host/` | *«Йети: промо с ведущим про &lt;тему&gt;»* | Вертикальный эфир с lip-sync по огибающей голоса и пословными субтитрами |
+| **Fairy Tale × 2D Game** | `yeti/template/` | *"собери мультик по скиллу Йети: Колобок в стиле платформера"* | 2 full videos RU + EN (`1920×1080@60`), 3–4 story-driven vertical reels (`1080×1920@60`), `.srt` subtitles |
+| **Fairy Tale × Cube 3D** | `yeti/template-voxel/` (`three.js`) | *"Йети: Репка в стиле кубического мира"* | 3D voxel-style videos RU + EN (`1920×1080@60`), reels, `.srt` |
+| **Narrated Story (Hero + Dog)** | `yeti/template-narrated/` | *"Йети: ролик про выживание &lt;disaster&gt; × &lt;location&gt;"* | Long-form video (`1920×1080@30`), `9:16` reel, `.srt`, thumbnail |
+| **Talking Host** | `yeti/extras/promo-host/` | *"Йети: промо с ведущим про &lt;topic&gt;"* | Vertical broadcast with voice-envelope lip-sync and word-synced subtitles |
 
 ---
 
-## Главные возможности версии 2.0
+## What's New in 2.0
 
-- **Режиссура до кода (`eti-motion`)**: сначала формулируется единая сквозная нить сюжета, для каждой сцены прорабатываются 3–5 вариантов композиции/метафоры, и только потом пишется код анимации.
-- **Детерминированный рендер**: весь видеоряд описывается чистой функцией времени `renderAt(t)` (без `Math.random()`, шум только через `hash()`), рендерится через headless Chromium (Playwright) и кодируется `ffmpeg` (`H.264`, `yuv420p`, `AAC`).
-- **Свой движок звука и голоса**:
-  - Озвучка через **Gemini TTS** (`tts.py`) с последующей проверкой расшифровкой, чтобы не терялись слова.
-  - Программный синтез музыки и SFX в `audio.py` (`numpy`), жёстко синхронизированный с событиями `getEvents()` и темпом (BPM), с автоматическим приглушением музыки под голосом и нормализацией громкости.
-- **Смысловые рилсы, а не нарезка по таймеру**: `reels.sh` и `tools/one_reel.py` собирают вертикальные ролики `9:16`, где каждый клип начинается с действия в первые 1–2 секунды, ускоряет паузы и заканчивается сюжетным крючком.
-- **Дешёвые черновики, дорогой финал**: отладочные прогоны и контактные листы (`stills`) делаются в пониженном разрешении и `10–15 fps` (`KDRAFT=1`), а финальный рендер — один раз в полном качестве.
-- **Единая конвенция рига персонажей**: углы рук/ног и направление взгляда считаются от цели, исключены «мерцающие» развороты и руки за спиной.
-- **Исследование ниши перед сценарием** (`references/research.md`): поиск трендов и выбросов по просмотрам (`yt-dlp`), разбор структуры конкурентов (NotebookLM) и генерация собственных сюжетных углов.
-
----
-
-## Требования
-
-- **Claude Code** (CLI или десктоп) или другой AI-агент с поддержкой скиллов (`SKILL.md`).
-  > Лучше всего для длинной режиссуры и генерации кода подходят старшие модели (например, Claude Opus 5.5+). На более лёгких моделях рекомендуется строже держаться шаблонов и чек-листа `yeti/references/quality.md`.
-- **macOS или Linux** (проверено на macOS Apple M1, 8 ГБ RAM).
-- **Системные зависимости**: `ffmpeg`, `python3`, `playwright` (Chromium), `numpy`.
-- **Ключ Google Gemini API** (`GEMINI_API_KEY`) — нужен только для генерации новой озвучки и расшифровки голоса (бесплатная квота в Google AI Studio).
+- **Directing before coding (`eti-motion`)**: defines one unifying narrative thread, explores 3–5 visual/camera variants per scene, and writes `STORYBOARD.md` before any animation code.
+- **Deterministic rendering**: frames are computed via a pure `renderAt(t)` function (no `Math.random()`, deterministic `hash()` noise), captured in headless Chromium (Playwright), and encoded with `ffmpeg` (`H.264`, `yuv420p`, `AAC`).
+- **Built-in voice & procedural audio pipeline**:
+  - Voiceovers via **Gemini TTS** (`tts.py`) with transcript verification so words are never dropped.
+  - Procedural music and SFX synthesis in `audio.py` (`numpy`), synced to `getEvents()` timestamps and BPM, with automatic voice ducking and loudness normalization.
+- **Story-driven vertical reels**: `reels.sh` and `tools/one_reel.py` build `9:16` reels that start with action in the first 1–2 seconds, speed up pauses, and end on a hook rather than splitting mechanically by time.
+- **Cheap drafts, expensive final**: test stills and contact sheets render at reduced resolution and `10–15 fps` (`KDRAFT=1`), reserving full-quality rendering for the final build.
+- **Unified character rig convention**: limb angles and facing direction are computed toward the target, preventing backward arms or flickering turns.
+- **Niche & competitor research** (`yeti/references/research.md`): outlier detection (`yt-dlp`), competitor breakdowns via NotebookLM, and original plot ideation.
 
 ---
 
-## Установка (один раз)
+## Requirements
 
-1. Клонируйте репозиторий и скопируйте оба скилла в каталог скиллов Claude:
+- **Claude Code** (CLI or desktop) or another agent supporting `SKILL.md` skills.
+  > Frontier reasoning models (e.g., Claude Opus 5.5+) are recommended for long storyboards and multi-pass refinement. Lighter models work as well when following the templates and `yeti/references/quality.md` checklist strictly.
+- **macOS or Linux** (tested on macOS Apple M1, 8 GB RAM).
+- **System dependencies**: `ffmpeg`, `python3`, `playwright` (Chromium), `numpy`.
+- **Google Gemini API key** (`GEMINI_API_KEY`) — required only for generating new Gemini TTS voiceovers and audio verification (free tier available via Google AI Studio).
+
+---
+
+## Installation (One-Time Setup)
+
+1. Clone the repository and copy both skills into your Claude skills directory:
 
 ```bash
 git clone https://github.com/etiram95/etimotin-skill.git
@@ -54,24 +58,24 @@ cp -R yeti ~/.claude/skills/yeti
 cp -R eti-motion ~/.claude/skills/eti-motion
 ```
 
-2. Установите окружение для рендера (`ffmpeg` + виртуальное окружение `~/.yeti/venv` с `playwright`, `numpy` и Chromium):
+2. Install rendering dependencies (`ffmpeg` + `~/.yeti/venv` with `playwright`, `numpy`, and Chromium):
 
 ```bash
 bash ~/.claude/skills/yeti/template/setup.sh
 ```
 
-3. Добавьте ключ Gemini API (для озвучки новых проектов):
+3. Set your Gemini API key (needed for new voiceovers):
 
 ```bash
-echo 'export GEMINI_API_KEY="ваш_ключ_из_google_ai_studio"' >> ~/.zshrc
+echo 'export GEMINI_API_KEY="your_google_ai_studio_key"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
 ---
 
-## Быстрая проверка установки
+## Quick Verification
 
-Внутри `yeti/template/` уже лежит готовый рабочий проект «Колобка» вместе с предсгенерированными голосами (`tts/*.wav`), поэтому первую проверку можно запустить даже без `GEMINI_API_KEY`:
+`yeti/template/` includes a complete working **Kolobok** project with pre-generated voice WAV files (`tts/*.wav`), so you can test the build pipeline even without a `GEMINI_API_KEY`:
 
 ```bash
 cp -R ~/.claude/skills/yeti/template /tmp/kolobok
@@ -79,11 +83,11 @@ cd /tmp/kolobok
 ./build.sh ru
 ```
 
-После сборки (около 4–5 минут на Apple M1) появятся:
-- `kolobok_ru.mp4` — ролик `1920×1080`, `60 fps`, `H.264 + AAC`;
-- `subs_ru.srt` — субтитры с таймингами.
+In ~4–5 minutes on an Apple M1, this produces:
+- `kolobok_ru.mp4` (`1920×1080`, `60 fps`, `H.264 + AAC`)
+- `subs_ru.srt` (timed subtitles)
 
-Чтобы дополнительно собрать вертикальные рилсы `9:16`:
+To build vertical `9:16` reels as well:
 
 ```bash
 ./reels.sh ru
@@ -91,105 +95,107 @@ cd /tmp/kolobok
 
 ---
 
-## Как запускать в работе
+## Usage
 
-Откройте Claude Code и напишите одну из команд:
+Open Claude Code and run a prompt such as:
 
-- **Сказка в 2D-стиле:**
+- **2D game-style fairy tale:**
   ```text
   собери мультик по скиллу Йети: Теремок в стиле платформера
   ```
-- **Сказка в 3D-вокселях:**
+- **3D voxel fairy tale:**
   ```text
   собери мультик по скиллу Йети: Репка в стиле кубического мира
   ```
-- **История выживания с рассказчиком:**
+- **Narrated survival story:**
   ```text
   Йети: ролик про выживание наводнение × маяк
   ```
-- **Только режиссура для своего motion-ролика (`eti-motion`):**
+- **Standalone motion directing (`eti-motion`):**
   ```text
   по eti-motion сделай промо-ролик про...
   ```
 
-Если не указывать конкретную игру, агент подберёт подходящий стиль из банка идей (`yeti/references/ideas.md`).
+If no game style is specified, the agent selects one from `yeti/references/ideas.md`.
 
-### Этапы конвейера
+### Pipeline Stages
 
-1. **Бриф** — определение сказки/темы и стиля, копирование нужного шаблона, фиксация прогресса в `NEXT.md`.
-2. **Раскадровка (`STORYBOARD.md`)** — сквозная нить, 3–5 вариантов на сцену, план-карточки, хуки для рилсов.
-3. **Анимация (`story.js`)** — параллакс-слои, герои, камера, эффекты и проверка отдельных кадров (`render.py stills`) до полного рендера.
-4. **Голоса (`tts.py`)** — генерация реплик из `lines.json` через Gemini TTS и сверка слов расшифровкой.
-5. **Звук (`audio.py`)** — партитура музыки и SFX по событиям из `getEvents()`.
-6. **Сборка (`./build.sh` и `./reels.sh`)** — финальный рендер видео, рилсов и `.srt`.
-7. **Обязательная проверка (`yeti/references/quality.md`)** — `ffprobe`, декод без ошибок, контактный лист 1 кадр/с, проверка `volumedetect` (пики ≤ −0.5 дБ) и исправление найденных проблем.
-
----
-
-## Субтитры на YouTube
-
-1. Откройте **YouTube Studio** → нужное видео → **Субтитры**.
-2. Выберите язык → **Добавить** → **Загрузить файл** → **С таймингом**.
-3. Загрузите `subs_ru.srt` (или `subs_en.srt` / `.srt` из папки `reels/`).
+1. **Brief** — pick story/topic and game style, copy the matching template, track state in `NEXT.md`.
+2. **Storyboard (`STORYBOARD.md`)** — central narrative thread, 3–5 variants per scene, shot cards, reel hooks.
+3. **Animation (`story.js`)** — parallax layers, character rigs, camera physics, and `render.py stills` checks before full render.
+4. **Voices (`tts.py`)** — Gemini TTS generation from `lines.json` and transcript verification.
+5. **Audio (`audio.py`)** — procedural score and SFX synced to `getEvents()`.
+6. **Build (`./build.sh` & `./reels.sh`)** — final `16:9` videos, `9:16` reels, and `.srt` files.
+7. **Quality audit (`yeti/references/quality.md`)** — `ffprobe` checks, error-free decode, 1 fps contact sheet, `volumedetect` peak check (≤ −0.5 dB), and targeted fixes.
 
 ---
 
-## Структура репозитория
+## Uploading Subtitles to YouTube
+
+1. Open **YouTube Studio** → select video → **Subtitles**.
+2. Choose language → **Add** → **Upload file** → **With timing**.
+3. Upload `subs_ru.srt` (or `subs_en.srt` / `.srt` files from `reels/`).
+
+---
+
+## Repository Structure
 
 ```text
 etimotin-skill/
-├── README.md
+├── README.md                         # English documentation (default)
+├── README.az.md                      # Azerbaijani documentation
+├── README.ru.md                      # Russian documentation
 ├── .gitignore
-├── eti-motion/                       # Скилл режиссуры (→ ~/.claude/skills/eti-motion)
-│   └── SKILL.md                      # 3 главных правила, конвенция персонажей и приёмы
-└── yeti/                             # Основной скилл «Йети» 2.0 (→ ~/.claude/skills/yeti)
-    ├── SKILL.md                      # Инструкция пайплайна (9 стадий)
-    ├── references/                   # Справочники и чек-листы
-    │   ├── engine-map.md             # Карта 2D-движка story.js
-    │   ├── game-styles.md            # Рецепты игровых стилей и механик
-    │   ├── gotchas.md                # Частые ошибки и найденные решения
-    │   ├── ideas.md                  # Банк идей: 30 сказок × игровые стили
-    │   ├── narrated.md               # Гайд по режиму рассказа голосом
-    │   ├── quality.md                # Обязательный чек-лист проверки качества
-    │   ├── reels.md                  # Правила смысловой нарезки рилсов
-    │   ├── research.md               # Исследование ниши и конкурентов
-    │   ├── storyboard-example.md     # Пример полной раскадровки («Колобок»)
-    │   ├── voices.md                 # Голоса Gemini TTS и формат lines.json
-    │   └── voxel-3d.md               # Архитектура 3D-шаблона на three.js
-    ├── template/                     # Рабочий 2D-шаблон («Колобок»)
-    │   ├── story.js, index.html      # Canvas-анимация (renderAt(t))
-    │   ├── render.py                 # Рендер кадров через Playwright → ffmpeg
-    │   ├── audio.py                  # Генерация музыки, SFX и сведение со звуком
-    │   ├── tts.py, lines.json        # Генерация озвучки Gemini TTS и реплики
-    │   ├── subs.py                   # Генерация субтитров .srt
-    │   ├── build.sh, reels.sh        # Скрипты сборки 16:9 и 9:16
-    │   ├── setup.sh, py.sh           # Настройка Python/Playwright/ffmpeg
-    │   └── tts/                      # Готовые WAV-реплики для тестовой сборки «Колобка»
-    ├── template-voxel/               # Рабочий 3D-шаблон на three.js r159 («Репка»)
+├── eti-motion/                       # Directing & motion skill (→ ~/.claude/skills/eti-motion)
+│   └── SKILL.md                      # 3 core rules, character rig convention & techniques
+└── yeti/                             # Main Yeti 2.0 skill (→ ~/.claude/skills/yeti)
+    ├── SKILL.md                      # 9-stage pipeline instructions
+    ├── references/                   # Guides & checklists
+    │   ├── engine-map.md             # 2D engine map (story.js)
+    │   ├── game-styles.md            # Game style recipes & mechanics
+    │   ├── gotchas.md                # Lessons learned & edge cases
+    │   ├── ideas.md                  # 30 fairy tales × game styles
+    │   ├── narrated.md               # Voice-driven narrated mode guide
+    │   ├── quality.md                # Mandatory QA checklist
+    │   ├── reels.md                  # Story-driven vertical reel guide
+    │   ├── research.md               # Niche & competitor research workflow
+    │   ├── storyboard-example.md     # Complete storyboard example (Kolobok)
+    │   ├── voices.md                 # Gemini TTS voices & lines.json schema
+    │   └── voxel-3d.md               # 3D voxel template architecture (three.js)
+    ├── template/                     # Working 2D template (Kolobok)
+    │   ├── story.js, index.html      # Canvas animation (renderAt(t))
+    │   ├── render.py                 # Playwright frame capture → ffmpeg
+    │   ├── audio.py                  # Music, SFX & voice mixing
+    │   ├── tts.py, lines.json        # Gemini TTS generator & script lines
+    │   ├── subs.py                   # .srt subtitle generator
+    │   ├── build.sh, reels.sh        # 16:9 and 9:16 build scripts
+    │   ├── setup.sh, py.sh           # Environment setup
+    │   └── tts/                      # Pre-generated sample WAVs for Kolobok
+    ├── template-voxel/               # Working 3D three.js r159 template (Turnip)
     │   ├── STORYBOARD.md
-    │   ├── fonts/                    # Шрифт Press Start 2P (SIL OFL)
+    │   ├── fonts/                    # Press Start 2P (SIL OFL)
     │   └── vendor/                   # three.min.js r159 (MIT)
-    ├── template-narrated/            # Шаблон рассказа голосом (герой + собака)
+    ├── template-narrated/            # Narrated story template (hero + dog)
     │   ├── STORYBOARD.md
     │   ├── engine.js, story.js
     │   ├── prep.py, reel.sh
-    │   └── fonts/                    # Шрифты JetBrains Mono (SIL OFL)
-    ├── extras/promo-host/            # Шаблон говорящего ведущего (lip-sync + студия)
+    │   └── fonts/                    # JetBrains Mono (SIL OFL)
+    ├── extras/promo-host/            # Talking host template (lip-sync + studio)
     │   ├── GOSHA.md, STORYBOARD.md
     │   └── story.js, prep.py, lines.json, index.html
     └── tools/
-        └── one_reel.py               # Сборка единого рилса из полной вертикали с ускорением пауз
+        └── one_reel.py               # Single reel builder with pause speedup
 ```
 
 ---
 
-## Правила и лицензии сторонних компонентов
+## Content Rules & Third-Party Licenses
 
-- **Сюжет и права**: народные сказки используются как общественное достояние; игровые стили применяются только как визуальные и геймплейные механики без копирования чужих персонажей, логотипов, музыки и ассетов.
-- **Шрифты и библиотеки в шаблонах**:
-  - `three.js` r159 (`yeti/template-voxel/vendor/three.min.js`) — лицензия MIT (`three.LICENSE`).
-  - `Press Start 2P` и `JetBrains Mono` — лицензия SIL Open Font License (`OFL.txt`).
+- **IP & stories**: folk tales are public domain; game genres are used strictly for mechanics and visual style without copying third-party characters, logos, music, or recognizable assets.
+- **Bundled fonts & libraries**:
+  - `three.js` r159 (`yeti/template-voxel/vendor/three.min.js`) — MIT License (`three.LICENSE`).
+  - `Press Start 2P` and `JetBrains Mono` — SIL Open Font License (`OFL.txt`).
 
 ---
 
-Автор: **Etiram** · Версия: **2.0**
+Author: **Etiram** · Version: **2.0**
