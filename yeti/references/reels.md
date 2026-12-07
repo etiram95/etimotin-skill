@@ -1,17 +1,17 @@
-# Рилсы: по смыслу, не по линейке
+# Reels: Story-Driven Cuts, Not Equal Slices
 
-Не делить ролик механически на 4 равные части. Число рилсов — **3 или 4** (или 1 «лучший», см. ниже), границы — по смыслу.
+Never divide a video mechanically into 4 equal chunks. Cut **3 or 4** reels (or 1 "best-of" compilation, see below) strictly on narrative boundaries.
 
-Каждый рилс:
-1. **Первые 1–2 с — действие, а не вступление.** Начинать с события в движении: удар, прыжок, сирена, волна, реплика-конфликт. Не с титра, не с пейзажа, не с «жил-был». Если сильное событие в середине куска — режь начало так, чтобы оно было первым кадром, а контекст дай одной строкой хука сверху.
-2. **Одна мысль / один мини-сюжет** от начала до развязки или крючка; 15–30 с (для монетизации TikTok — серия «один рилс 61–75 с»).
-3. **Конец — крючок**: вопрос, угроза, «Часть N+1 →» или «полная серия на канале».
-4. Внутри рилса картинка меняется каждые 1.5–3 с; паузы > 0.6 с ускоряются (`tools/one_reel.py`).
+Each reel:
+1. **First 1–2 s = action, not an intro.** Open on movement or conflict: impact, jump, siren, wave, sharp line. Never start on a title card, landscape pan, or "once upon a time". If the strongest beat sits mid-scene, trim the start so it lands on frame 1 and give one line of context in the top hook banner.
+2. **One idea / one mini-arc** from setup to payoff or cliffhanger; 15–30 s (for longer 61–75 s vertical formats, compile the whole episode into one fast reel).
+3. **End on a hook:** question, looming threat, "Part N+1 ->", or "Full episode on channel".
+4. Visual beats change every 1.5–3 s inside the reel; pauses > 0.6 s are sped up (`tools/one_reel.py`).
 
-Как выбирать границы: выпиши события раскадровки с таймкодами и оценкой «движения» (0–3) → начало каждой части = событие с оценкой 3 → конец = ближайший крючок. Части могут перекрываться и идти не по порядку, если так сильнее.
+How to pick boundaries: list storyboard events with timestamps and an action score (0–3) -> each part starts on a score-3 event -> ends at the nearest hook. Parts may overlap or run out of chronological order if the hook is stronger.
 
-Техника:
-- Мультики-сказки (`template/`, `template-voxel/`): `PARTS` в story.js — 3–4 смысловых отрезка; `S.hooks` — по хуку на часть; `./reels.sh`.
-- Один рилс из всего ролика: рендер всей вертикали (`KFMT=v KPART=0`) → `tools/one_reel.py --seg "t0 t1 скорость; ..."` (части из разных мест, паузы ускорены, субтитры пересчитаны).
-- Рассказчик (`template-narrated/`): `reel.sh` — группы реплик `G=[(первая, последняя), ...]`, первая группа — с самым сильным действием, в конце карточка «WHAT HAPPENS …? FULL EPISODE ON THE CHANNEL».
-- Проверка: первый кадр каждого рилса отдельной картинкой — в нём уже что-то происходит?
+Implementation:
+- Fairy-tale cartoons (`template/`, `template-voxel/`): `PARTS` in `story.js` defines 3–4 story intervals; `S.hooks` holds one hook per part; build with `./reels.sh`.
+- One reel from the full episode: render full episode vertically (`KFMT=v KPART=0`) -> `tools/one_reel.py --seg "t0 t1 speed; ..."` (cherry-picked segments, sped-up pauses, recalculated subtitles).
+- Narrated mode (`template-narrated/`): `reel.sh` takes line groups `G=[(first, last), ...]`, opens with the strongest action group, and ends with `"WHAT HAPPENS ...? FULL EPISODE ON THE CHANNEL"`.
+- Sanity check: render the first frame of every reel as a still image — is something already happening on frame 1?

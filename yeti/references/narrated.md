@@ -1,15 +1,15 @@
-# template-narrated — рассказ голосом (выживание, объяснялки, «что если»)
+# `template-narrated` — Voice-Driven Narrated Stories (Survival, Explainers, "What If")
 
-Рабочий проект: «Dam Break: 7 Days Trapped Inside a Water Tower» (EN, 6 мин 16:9 + рилс 72 с). Отличие от сказок: **таймлайн строится от голоса**, а не голос подгоняется под анимацию.
+Reference project: "Dam Break: 7 Days Trapped Inside a Water Tower" (EN, 6 min 16:9 + 72 s reel). Key difference from fairy-tale mode: **the timeline is driven by the voiceover**, rather than fitting voiceovers into fixed animation slots.
 
-Файлы:
-- `lines.json` — реплики `{voice, style, en, sub, pre}`; в `sub` `*слово*` = жёлтое, `!слово!` = красное (одно цветное слово на фразу); `pre` — пауза перед новым днём/сценой.
-- `tts.py en` → `prep.py` (кладёт реплики подряд по реальной длине речи, огибающая 30/с для времени слов) → `timeline.js`, `vox_en.json`.
-- `engine.js` (движок): герой-риг (позы `POSES`, `walkPose`, предмет в руке), собака-риг (stand/walk/sit/lie/bark/sniff/alert/howl), HUD-карточки с выноской, бумажный блокнот с полосками, таймер, счётчик, красная лента, штамп «DAY N — HH:MM», караоке-субтитры по словам, зерно, кадры `SHOTS` с камерой/параллаксом/переходами (wipe/zoom/slide/dark/cut, без повторов подряд), 9:16-перекомпоновка (полоса в фокусе `fx`, `vz` + размытый фон).
-- `story.js` (сюжет): сцены-функции + список кадров `S(at, draw, {tr, z, pan, cy, fx, vz})`; время — `T0(id)` или `wt(id, 'слово из sub')` (слово из ПОДПИСИ, не из произносимого текста: «40», а не «forty»).
-- `audio.py`: тёмный эмбиент по `mood`-событиям (calm/warm/tense/hush — на повороте музыка почти уходит), ≤ десятка SFX, приглушение под голосом, loudnorm в 2 прохода −14 LUFS / TP −1.5.
-- `reel.sh` — рилс из групп реплик + финальная карточка; `thumb()` — обложка (`render.py stills -1` → файл `stills_en/-01.00.jpg`).
+Files:
+- `lines.json` — dialogue/narration lines `{voice, style, en, sub, pre}`; in `sub`, `*word*` = yellow highlight, `!word!` = red highlight (at most one colored word per phrase); `pre` = pause before a new day/scene.
+- `tts.py en` -> `prep.py` (lays out lines sequentially using actual speech duration, 30 Hz amplitude envelope for word timing) -> outputs `timeline.js`, `vox_en.json`.
+- `engine.js` (engine): hero rig (`POSES`, `walkPose`, held item), dog rig (`stand/walk/sit/lie/bark/sniff/alert/howl`), HUD callout cards, lined paper notebook, timer, counter, red banner, "DAY N — HH:MM" stamp, word-by-word karaoke subtitles, film grain, `SHOTS` camera/parallax/transitions (`wipe/zoom/slide/dark/cut`, never repeat the same type twice in a row), `9:16` reframing (focus band `fx`, `vz` + blurred backdrop).
+- `story.js` (story): scene draw functions + shot list `S(at, draw, {tr, z, pan, cy, fx, vz})`; timing via `T0(id)` or `wt(id, 'word from sub')` (must match the SUBTITLE text, not the spoken spelling: `"40"`, not `"forty"`).
+- `audio.py`: dark ambient bed driven by `mood` events (`calm/warm/tense/hush` — music drops nearly silent at the twist), ≤ 10 SFX, voice ducking, 2-pass `loudnorm` at −14 LUFS / TP −1.5.
+- `reel.sh` — vertical reel built from selected line groups + end card; `thumb()` — thumbnail (`render.py stills -1` -> `stills_en/-01.00.jpg`).
 
-Правила формата (из мануала ниши): 5 кусков (крючок → ошибка всех → что на самом деле, с цифрами → что делать → поворот/вопрос); картинка меняется каждые 1.5–3 с; каждое названное существительное в кадре ±0.3 с; ≥3 схемы; советы только общеизвестные и безопасные; одно цветное слово на фразу; зона субтитров свободна от плашек.
+Format rules: 5-act structure (hook -> common fatal mistake -> what actually happens with numbers -> what to do -> twist/question); visual change every 1.5–3 s; every named noun appears on screen within ±0.3 s; ≥ 3 cutaway diagrams; safety tips strictly well-known and safe; one colored word per phrase; keep subtitle zone clear of UI overlays.
 
-Голос: Gemini TTS `Charon` EN ≈ 1.9 слова/с (700 слов ≈ 6 мин). Всегда сверять расшифровкой: модель выкидывает короткие фразы («No rise») и коверкает числа («thirty-four» → «three four») — переписать текст словами и перегенерировать.
+Voice: Gemini TTS `Charon` EN ≈ 1.9 words/s (700 words ≈ 6 min). Always verify by transcription: the model drops short phrases ("No rise") and mangles numbers ("thirty-four" -> "three four") — spell numbers out in words and regenerate.

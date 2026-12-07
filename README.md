@@ -6,8 +6,6 @@
 
 It ships together with **`eti-motion`**, a directing and motion-design skill that enforces storyboarding (`STORYBOARD.md`) with 3–5 options per scene, multi-layer parallax animation, spring camera physics, and a mandatory post-build quality review loop.
 
-> **Note on skill files:** The internal `SKILL.md` prompts and `yeti/references/` guides are written in Russian, while the output pipelines natively support bilingual **RU + EN** video and subtitle generation.
-
 ---
 
 ## Modes & Capabilities

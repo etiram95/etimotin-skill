@@ -6,8 +6,6 @@
 
 Komplektə məcburi **`eti-motion`** rejissorluq skili də daxildir: o, kod yazmazdan əvvəl hər səhnə üçün 3–5 variantlı kadr planı (`STORYBOARD.md`), çoxqatlı parallaks animasiya, yay fizikalı kamera və ilk yığımdan sonra məcburi keyfiyyət yoxlaması dövrünü təmin edir.
 
-> **Qeyd:** Skilin daxili `SKILL.md` təlimatları və `yeti/references/` sənədləri rus dilində yazılıb, lakin render konveyeri **RU + EN** dillərində video və altyazı generasiyasını birbaşa dəstəkləyir.
-
 ---
 
 ## İş rejimləri

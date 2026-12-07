@@ -1,16 +1,16 @@
-# Проверка (eti-motion, правило 3: обязательная доработка)
+# Quality Audit (`eti-motion`, Rule 3: Mandatory Refinement)
 
-Черновик → разбор → правка причин → пересборка → повтор. Отмечай статусы честно: «видно в кадрах», «проверено цифрами», «не прослушано».
+Draft -> critique -> fix root causes -> rebuild -> re-verify. Report verification statuses honestly: "verified in frames", "verified numerically", "not listened to".
 
-1. **Пробные кадры** до полной сборки: 12–24 ключевых момента → контактный лист. Ловит: нечитаемый текст, перевёрнутые надписи, наложения на HUD, NaN-цвета (чёрные пятна), вылезание за кадр.
-2. **Параметры:** `ffprobe` — 1920×1080 (рилсы 1080×1920), `60/1`, `yuv420p` (не `yuvj420p`), кадров = длительность×60, AAC 2 канала, длительность точная.
-3. **Декод:** `ffmpeg -v error -i f.mp4 -f null -` — пусто.
-4. **Весь ролик:** лист 1 кадр/с (`fps=1,scale=400:-1,tile=8x8`).
-5. **Движение:** полосы каждого 7-го кадра вокруг стыков и пиков (прыжки, удары, переходы, финальный удар) — ловит медленные отъезды, невидимые действия.
-6. **Конец:** последний кадр читаем, всё гаснет вместе.
-7. **Звук цифрами:** громкость секций, скачок SFX над фоном (тонут ли события), `volumedetect` max ≤ −0.5 дБ (AAC может дать 0 дБ — делай запас в рилсах `volume=0.89`).
-8. **Независимый взгляд:** копия 854×480/30 fps (<18 МБ) → Gemini «посмотри и послушай, таймкоды». Только подсказки: он читает текст с экрана и путает таймкоды.
-9. **Двуязычность:** английские строки длиннее — `fit()` всюду, табло в ширину кадра, финальный титр успевает дописаться.
-10. **Рилсы:** хук не перекрывает HUD и карточки, низ кадра (Reels UI) без важного, «Часть N+1 →» в конце, звук с фейдами.
-11. **Направление и руки:** в каждой сцене с персонажами — лицо, руки, предмет и взгляд питомца смотрят на цель; разворотов-мерцаний нет.
-12. **Черновики дёшево:** пробники и проверки — 960×540, 10–15 к/с, только куски; полное качество — только финальная сборка.
+1. **Test stills** before full render: 12–24 key moments -> contact sheet. Catches unreadable text, upside-down labels, HUD overlaps, `NaN` colors (black blobs), and out-of-frame clipping.
+2. **Stream specs (`ffprobe`):** 1920×1080 (reels 1080×1920), `60/1` fps, `yuv420p` (not `yuvj420p`), frame count = duration × 60, stereo AAC, exact duration.
+3. **Decode check:** `ffmpeg -v error -i f.mp4 -f null -` -> must output nothing.
+4. **Full overview:** 1 fps contact sheet (`fps=1,scale=400:-1,tile=8x8`).
+5. **Motion strips:** every 7th frame around cuts and peaks (jumps, hits, transitions, final blow) — catches sluggish pullbacks and unreadable impacts.
+6. **Ending:** final frame stays legible; audio and visuals fade cleanly together.
+7. **Numeric audio check:** section loudness, SFX jump above bed (are events buried?), `volumedetect` max ≤ −0.5 dB (AAC compression can push peaks to 0 dB — use headroom such as `volume=0.89` in reels).
+8. **Independent review:** lightweight copy at 854×480 / 30 fps (< 18 MB) sent to a vision reviewer ("watch and listen, list timestamps"). Treat as hints only: vision models read on-screen text and drift on timestamps.
+9. **Multilingual layout:** English strings are often longer — apply `fit()` everywhere, fit scoreboard to frame width, ensure closing title finishes animating on time.
+10. **Reels:** hook never overlaps HUD or zone cards, keep bottom edge (Reels UI) free of critical info, show "Part N+1 ->" at the end, apply audio fades.
+11. **Facing & limbs:** in every character scene, face, hands, held props, and pet gaze point at the target; zero left/right turn flicker.
+12. **Drafts cheap:** render previews and checks at 960×540, 10–15 fps, trimmed to the target segment; run full quality only on the final build.

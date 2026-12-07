@@ -1,13 +1,13 @@
-# 3D-кубический мир (three.js) — как сделана «Репка»
+# 3D Cube World (`three.js`) — How "The Turnip" (Repka) Works
 
-Когда стиль игры объёмный (кубический мир, обби, воксели), 2D-шаблон не подходит: копируй `template-voxel/` (рабочий проект «Репки»: `story.js` — 3D-движок, пересобирает «Репку» как есть; голоса сгенерируй `tts.py`). Остальной конвейер тот же: `render.py`, `audio.py`, `tts.py`, `subs.py`, `build.sh`, `reels.sh`.
+When the requested game style is volumetric (cube world, obby, voxels), copy `template-voxel/` instead of the 2D engine (working Turnip project: `story.js` is the 3D engine and rebuilds Turnip as-is; generate voices with `tts.py`). The rest of the pipeline is identical: `render.py`, `audio.py`, `tts.py`, `subs.py`, `build.sh`, `reels.sh`.
 
-- **Подключение:** `vendor/three.min.js` (r159, MIT), пиксельный шрифт `fonts/PressStart2P.ttf` (OFL, есть кириллица). WebGL рендерит в скрытый холст, кадр копируется в видимый 2D-холст, поверх рисуется интерфейс.
-- **Мир:** блоки 1×1×1, `InstancedMesh` на каждый тип (трава, земля, камень, брёвна, доски, листья, вода…), текстуры 16×16 рисуются кодом (шум `hash`), 6 материалов на грани. Каждый кадр матрицы всех экземпляров пишутся заново (≈15 тыс., быстро) — так анимируются генерация мира (волна от центра), осыпание пласта (разрез), «кольцо» под растущей репкой.
-- **Свет:** солнце — `DirectionalLight` с тенями (4096, bias −0.0004, normalBias 0.035) следует за целью камеры; `HemisphereLight`; небо — градиентная текстура, цвета и солнце/луна от доли суток `todAt(t)` (таймлапс = быстрый ход `tod`); туман цвета горизонта.
-- **Герои:** коробки с пиксельными текстурами граней (лица 8×8 строками-картами + палитра; моргание и открытый рот — подмена строк). Иерархия `root → yaw → lean` (наклон вокруг ступней) + шарниры рук/ног/головы; позы — функции состояния `stateOf(id, t)`. Рты — по огибающей голоса `lips_<lang>.js` (пишет `audio.py`).
-- **Камера:** планы `SHOTS` (ключи с позицией, целью, fov; Catmull-Rom; функции-ключи для слежения), орбиты, тряски; motion blur — 2–4 подкадра при быстрой камере.
-- **Замедление:** мировое время `WT(t)` (×0.35 после кульминации), камера и интерфейс — в реальном.
-- **Частицы:** детерминированные эмиттеры (земля, салют, дым) — баллистика от `hash`.
-- **Интерфейс игры:** загрузка «Генерация мира», хотбар с головами команды, полоска силы, чат реплик `<Имя> текст`, тост «Достижение», табло в конце.
-- **Скорость:** ≈0.12 с/кадр на M1 (1920×1080, тени, подкадры) → ~8 мин на язык.
+- **Setup:** bundled `vendor/three.min.js` (r159, MIT) and pixel font `fonts/PressStart2P.ttf` (SIL OFL, includes Latin & Cyrillic). WebGL renders to an offscreen canvas, copies the frame onto a visible 2D canvas, and draws the HUD overlay on top.
+- **World:** 1×1×1 blocks using one `InstancedMesh` per block type (grass, dirt, stone, logs, planks, leaves, water...), procedural 16×16 pixel textures (`hash` noise), 6 face materials. Instance matrices (~15k blocks, very fast) are updated every frame — enabling wave-based world generation, cutaway dirt collapse, and growth rings under the giant turnip.
+- **Lighting:** sun `DirectionalLight` with shadows (4096, bias −0.0004, normalBias 0.035) tracks the camera target; `HemisphereLight`; sky gradient texture, sun/moon arc, and fog color driven by time-of-day `todAt(t)` (timelapse = fast `tod`).
+- **Characters:** articulated voxel boxes with 8×8 character-map face textures (blinking and open mouth swap rows). Hierarchy `root -> yaw -> lean` (pivot at feet) + limb/head hinges; poses via `stateOf(id, t)`. Mouths animate from voice amplitude envelope `lips_<lang>.js` (written by `audio.py`).
+- **Camera:** `SHOTS` keyframes (position, target, fov; Catmull-Rom spline; callable keys for tracking), orbits, shakes; motion blur via 2–4 subframes during fast camera moves.
+- **Slow-motion:** world time `WT(t)` runs at `×0.35` after the climax while camera and UI stay in real time.
+- **Particles:** deterministic emitters (soil, fireworks, smoke) driven by `hash` ballistics.
+- **Game UI:** "Generating World..." loading bar, team head hotbar, strength meter, chat lines `<Name> text`, "Achievement Unlocked" toast, and ending scoreboard.
+- **Speed:** ~0.12 s/frame on Apple M1 (1920×1080, shadows, subframes) -> ~8 min per language.

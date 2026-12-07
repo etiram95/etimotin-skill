@@ -1,9 +1,9 @@
-# Голоса (Gemini TTS) и lines.json
+# Voices (Gemini TTS) & `lines.json`
 
-Модель `gemini-2.5-flash-preview-tts` (запасные: gemini-3.1-flash-tts-preview, gemini-3.8-flash-tts). Стиль задаётся префиксом: `"<style>, say in Russian: <текст>"`. Проверенные голоса: Charon — рассказчик; Puck — бойкий (заяц, ведущий); Fenrir — рычащий (волк); Algenib — низкий хриплый (медведь); Aoede — сладкая хитрая (лиса); Kore — бабушка. Ещё есть Zephyr, Leda, Orus, Achird, Sulafat и др.
+Model: `gemini-2.5-flash-preview-tts` (fallbacks: `gemini-3.1-flash-tts-preview`, `gemini-3.8-flash-tts`). Style is passed as prefix: `"<style>, say in <Language>: <text>"`. Tested voices: `Charon` — narrator; `Puck` — energetic (hare, host); `Fenrir` — growling (wolf); `Algenib` — deep raspy (bear); `Aoede` — sweet/cunning (fox); `Kore` — grandma. Other available voices: `Zephyr`, `Leda`, `Orus`, `Achird`, `Sulafat`, etc.
 
-Поля реплики: `voice, style, ru, en` (что говорить), `sub_ru, sub_en` (как писать в субтитрах; латиница/переносы), `at` (секунда начала), `max` (сколько можно звучать), `semi` (сдвиг тона: заяц +3, волк −2, медведь −3, лиса +1; `semi_en` если для английского иначе), `gain`.
+Line fields: `voice, style, ru, en` (spoken text), `sub_ru, sub_en` (subtitle display text; line breaks), `at` (start second), `max` (max slot duration), `semi` (pitch shift in semitones: hare +3, wolf −2, bear −3, fox +1; optional `semi_en`), `gain`.
 
-audio.py: обрезает тишину, сдвигает тон, ускоряет только если не влезает в `max` (≤1.45), приглушает музыку под голосом (−7.5 дБ с рампами), пишет `vox_<lang>.json` с реальными интервалами (из них — субтитры).
+`audio.py`: trims silence, shifts pitch, speeds up only if clip exceeds `max` (≤ 1.45×), ducks music under speech (−7.5 dB with ramps), writes `vox_<lang>.json` with actual intervals (used to generate subtitles).
 
-Правила: (1) после генерации — расшифровка Gemini и сверка слов; (2) длинное — перегенерировать короче, а не ускорять; (3) реплика не должна залезать на пение героя; (4) голос и текст на экране — одни слова; (5) рот/челюсть персонажа шевелится в окне его реплики (в `…State` по тем же `at`).
+Rules: (1) transcribe with Gemini after generation and verify every word; (2) if too long, regenerate shorter wording rather than over-speeding; (3) never let dialogue overlap the hero's singing; (4) spoken voice and on-screen captions must match word-for-word; (5) animate character mouth/jaw during their line window (in `...State` from the same `at`).

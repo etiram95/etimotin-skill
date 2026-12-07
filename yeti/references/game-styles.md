@@ -1,14 +1,14 @@
-# Рецепты игровых стилей (только стиль и механики — без чужих персонажей/логотипов/музыки)
+# Game Style Recipes (Style & Mechanics Only — No Third-Party Characters, Logos, or Music)
 
-| Стиль | Мир | Камера/движение | Механики как сюжетные приёмы | HUD |
+| Style | World | Camera / Motion | Mechanics as Story Devices | HUD |
 |---|---|---|---|---|
-| Скоростной платформер (Соник) | холмы, шахматная земля, петли, пружины, кольца→свои предметы | сопровождение с опережением, наклон по склону, motion blur | петля, пружина, спин-дэш, ударная волна | время, счётчик, «ушёл от» |
-| Прыжковый платформер (Марио) | плитки-платформы, трубы, блоки с сюрпризом (своя форма), флаг финиша | горизонтальный скролл, точные прыжки с сквошем | прыжок на голову, бонус «вырасти», вход в трубу = смена сцены | очки, монеты-аналоги, жизни |
-| Кубический мир (Майнкрафт) | воксели: рисуй квадраты-грани 3 тонов, пиксельные текстуры 16×16, кубические облака | изометрия или бок, «ломание блока» частицами-кубиками | крафт, копание, постройка, ночь и мобы | инвентарь-ячейки, сердечки |
-| Обби/конструктор (Роблокс) | яркие пастельные платформы над пустотой, кубические аватары с шарнирами | третье лицо сбоку, «чекпоинты» | паркур-полоса, падение → респаун, чат-пузыри | значки, таймер обби |
-| 8-бит экшен (Мегамен) | пиксель-арт на сетке, ограниченная палитра, тайлы, лестницы | шаг-скролл по экранам, смена экрана свайпом | выбор босса, получение оружия босса, телепорт-луч | шкала здоровья вертикальная |
-| Бит-эм-ап (Battletoads) | грубые контуры, гипертрофия ударов, туннель-гонка | рывки, стоп-кадр на ударе (hit-stop), огромный кулак/нога | серия ударов, «турбо-туннель» с препятствиями | очки, жизни, портреты |
-| Аркада-лабиринт (Пакман) | лабиринт, точки-крошки, призраки | вид сверху | собирать, убегать, бонус «охота» | очки, жизни |
-| Раннер (Subway Surfers) | 3 дорожки, бесконечный бег | камера сзади/сбоку | смена полос, подкаты, бонусы | очки, множитель |
+| High-speed platformer (Sonic-like) | rolling hills, checkered ground, loops, springs, custom collectibles | lead-ahead tracking, slope tilt, motion blur | loop-de-loop, bounce spring, spin-dash, shockwave | timer, item counter, defeated list |
+| Jump platformer (Mario-like) | tile platforms, pipes, mystery blocks (custom shape), finish flag | horizontal scroll, crisp squash-and-stretch jumps | head stomp, size-up powerup, pipe warp = scene cut | score, custom tokens, lives |
+| Cube voxel world (Minecraft-like) | voxels: 3-tone shaded faces, 16×16 procedural pixel textures, blocky clouds | isometric or side view, block-break cube particles | crafting, digging, building, nightfall & mobs | hotbar slots, hearts |
+| Obby / builder (Roblox-like) | bright pastel platforms over void, articulated blocky avatars | third-person side view, checkpoints | parkour course, fall -> respawn, chat bubbles | badges, obby timer |
+| 8-bit action (Mega Man-like) | grid-aligned pixel art, limited palette, tiles, ladders | room-by-room scroll, swipe screen transition | boss select, boss weapon unlock, teleport beam | vertical health bar |
+| Beat-em-up (Battletoads-like) | chunky outlines, exaggerated hits, speed tunnel | dashes, hit-stop freeze frames, giant fist/foot | combo strikes, obstacle "turbo tunnel" | score, lives, portraits |
+| Maze arcade (Pac-Man-like) | maze corridors, collectible crumbs, chasers | top-down | collect, evade, power-up "hunt" mode | score, lives |
+| Endless runner (Subway Surfers-like) | 3 lanes, continuous forward run | behind/side chase cam | lane swaps, slides, powerups | score, multiplier |
 
-Общее: параллакс 4–6 слоёв, частицы на каждом контакте, звук на каждом событии, буквы-объекты (угрозы падают/растут/рушатся), сквош-стретч героев, hit-stop 2–4 кадра на сильных ударах.
+Shared principles: 4–6 parallax layers, particles on every contact, SFX on every event, physical typography (threats fall/grow/shatter), squash-and-stretch characters, 2–4 frame hit-stop on heavy impacts.

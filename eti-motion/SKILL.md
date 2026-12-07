@@ -1,69 +1,69 @@
 ---
 name: eti-motion
-description: "eti-motion — режиссура любых motion-роликов: промо и реклама, объяснялки, рилсы и шортс, кинетическая типографика, анимация логотипа и интро, продуктовые и UI-ролики, инфографика, говорящие персонажи, мультики. Три правила: высокое качество по умолчанию, режиссура до кода (3–5 вариантов на сцену → выбор), обязательная доработка после первой сборки. Триггеры: «по eti-motion», «сделай motion-ролик», «анимируй», «промо-ролик», «рилс с анимацией», «кинетическая типографика», «анимация логотипа». Используется скиллом «Йети»."
+description: "eti-motion — directing and motion design for animated videos: promos and ads, explainers, reels and shorts, kinetic typography, logo intros, product and UI videos, infographics, talking hosts, and cartoons. Three core rules: high quality by default, storyboarding before code (3–5 options per scene -> selection), and mandatory post-build refinement. Triggers: 'eti-motion', 'make a motion video', 'animate', 'promo video', 'animated reel', 'kinetic typography', 'logo animation'. Used by the Yeti skill."
 metadata:
   version: "1.0"
   author: "Etiram"
   display_name: "eti-motion"
 ---
 
-# eti-motion — режиссура motion-роликов
+# eti-motion — Motion Video Directing
 
-Собрано на практике: мультик «Колобок» (2D-платформер, RU+EN, рилсы) и промо «Йети» (говорящий ведущий). Бриф пользователя (формат, длительность, стиль, звук) важнее умолчаний ниже. Простой идеи достаточно — постановочные решения принимай сам.
+Built from production practice: the "Kolobok" cartoon (2D platformer, RU+EN, reels) and the "Yeti" promo (talking host). User brief constraints (aspect ratio, duration, style, audio) override the defaults below. A simple prompt is enough — make the directing decisions yourself.
 
-## Правило 1. Качество по умолчанию
+## Rule 1. High Quality by Default
 
-- **Формат:** MP4 1920×1080 (вертикаль 1080×1920), 60 к/с, H.264 `yuv420p`, AAC 2 канала. Релиз — только полный файл; сжатые копии — для проверок.
-- **Движение:** ничего не стоит на месте и ничего не дёргается. Изинги (ease, overshoot), сквош-стретч, пружинная камера (критически демпфированная, а не линейная), тряска только на ударах.
-- **Глубина:** 4–6 слоёв параллакса, размытие переднего/заднего плана, motion blur по скорости слоя.
-- **Типографика:** крупно, с обводкой; буквы как объекты (падают, растут, рушатся); текст подгоняется под ширину (`fit`), не вылезает за кадр и не прячется под интерфейсом.
-- **Звук:** у каждого события свой звук; музыка на сетке темпа, синхроточки анимации на долях; под голосом музыка приглушается; пики ≤ −0.5 дБ после AAC.
-- **Безопасные зоны:** в вертикали низ и правый край заняты интерфейсом соцсетей — важное выше и левее.
-- **Права:** свои персонажи, мелодии и ассеты. Чужие стили и механики можно, чужих героев, логотипы и музыку — нет.
+- **Format:** MP4 1920×1080 (vertical 1080×1920), 60 fps, H.264 `yuv420p`, 2-channel AAC. Release builds use full quality only; compressed copies are for review.
+- **Motion:** nothing sits completely still and nothing jitters. Use easings (ease, overshoot), squash-and-stretch, spring camera physics (critically damped, never linear), and camera shake only on impacts.
+- **Depth:** 4–6 parallax layers, foreground/background blur (DOF), and per-layer motion blur proportional to screen velocity.
+- **Typography:** large, outlined; treat letters as physical objects (fall, grow, shatter); fit text to available width (`fit`) so it never clips outside the frame or hides behind social UI.
+- **Sound:** every event has its own sound; music locks to the tempo grid, animation sync points land on beats; music ducks under voice; peaks ≤ −0.5 dB after AAC encoding.
+- **Safe zones:** in vertical `9:16`, the bottom and right edges are covered by social app UI — keep key visuals higher and slightly left.
+- **Rights:** original characters, melodies, and assets only. Game styles and mechanics are fine; copying third-party characters, logos, or music is prohibited.
 
-## Правило 2. Режиссура до кода
+## Rule 2. Directing Before Code
 
-Напиши `STORYBOARD.md` до первой строки анимации.
+Write `STORYBOARD.md` before writing the first line of animation code.
 
-1. **Нить** — одна мысль, которая держит ролик (у «Колобка»: «жив, пока катится»; у промо: «одна команда → целый мультик», а трубы ведущего-сантехника и есть конвейер).
-2. **Варианты:** для каждой сцены 3–5 разных решений (композиция, камера, метафора) → выбор с причиной в одну строку. Таблица «сцена | варианты | выбор».
-3. **План-карточки** выбранного: камера, слои, текст на экране, звук, синхроточки (на какой доле что происходит).
-4. **Хук** в первые 1–2 с; для рилсов — смысловые части ≤20 с, каждая начинается с события и кончается крючком.
+1. **Thread** — one unifying idea holding the video together (e.g., for Kolobok: "alive while rolling"; for the promo: "one command -> a full cartoon", where the plumber host's pipes act as the pipeline).
+2. **Options:** propose 3–5 distinct visual/camera solutions per scene (composition, framing, metaphor) -> pick one with a one-line rationale. Table format: `Scene | Options | Choice`.
+3. **Shot cards** for the chosen options: camera, layers, on-screen text, audio, and beat sync points.
+4. **Hook** within the first 1–2 s; for reels — story-driven parts ≤ 20 s, each starting with action and ending on a hook.
 
-## Правило 3. Обязательная доработка
+## Rule 3. Mandatory Post-Build Refinement
 
-Первая сборка — черновик. Цикл: пробные кадры → разбор → исправить причину (не симптом) → пересобрать → снова проверить. Минимум один полный круг после первой сборки.
+The first build is always a draft. Cycle: test stills -> critique -> fix root cause (never symptoms) -> rebuild -> re-verify. Complete at least one full refinement loop after the initial build.
 
-- 12–24 пробных кадра в ключевых моментах → контактный лист; потом весь ролик 1 кадр/с; плотные полосы кадров вокруг стыков и ударов; последний кадр.
-- Параметры файла (`ffprobe`), декод без ошибок, громкость цифрами (`volumedetect`).
-- Пустой экран, пока говорят, — дефект: поставь заголовок, который уступает место контенту.
-- Текст на экране чуть раньше слова (~0.15 с), субтитры — точно по слову.
-- Независимый взгляд: облегчённая копия (<18 МБ) другому ИИ — только как подсказка: такие ревьюеры путают таймкоды и «слышат» текст с экрана.
-- В отчёте честно: что видно в кадрах, что проверено цифрами, что не прослушано.
+- Render 12–24 test stills at key moments -> contact sheet; then full video at 1 fps; dense strips around cuts and impacts; inspect the final frame.
+- Verify file specs (`ffprobe`), zero decode errors, and numeric loudness (`volumedetect`).
+- An empty screen while someone speaks is a defect: show a title that fades out when the first visual element arrives.
+- On-screen text appears slightly ahead of the spoken word (~0.15 s); subtitles align precisely to speech.
+- Independent review: send a lightweight copy (< 18 MB) to another vision model as a hint only (vision reviewers often misread timestamps and hallucinate words visible on screen).
+- Report honestly: what was visually verified in frames, what was checked numerically, and what was not listened to.
 
-## Персонажи: направление и руки (обязательно)
+## Characters: Facing & Limbs (Mandatory)
 
-- **Одна конвенция углов для всех конечностей.** Положительный угол плеча/бедра = вперёд, к лицу персонажа. Позы пишутся в той же конвенции; после любой правки рига — тестовый лист всех поз лицом вправо И влево: кисть, предмет в руке, луч фонаря, указательный жест смотрят туда же, куда лицо.
-- **Направление считается, а не ставится руками:** `dir = sign(target.x − x)` — на того, с кем говорит, на что смотрит, что держит или трогает. Цель есть у каждого персонажа в каждой сцене.
-- **Действие руками — со стороны лица:** царапает стену, открывает дверь, светит — объект впереди персонажа, не за спиной.
-- **Разворот — событие, а не мерцание:** персонаж поворачивается только в концах пути или по сюжетной причине, с переходом 0.2–0.3 с; «мечется туда-сюда» = хождение с паузой и поворотом на краях.
-- **Пара герой + питомец:** питомец смотрит на героя или на то же, что герой; в движении идут в одну сторону.
-- Проверка перед рендером: по одному пробному кадру на каждую сцену с персонажами и их целью — «куда смотрит, куда руки» как отдельный пункт.
+- **One angle convention for all limbs.** Positive shoulder/hip angle = forward, toward the character's face. Write all poses in this same convention; after any rig edit, render a pose sheet facing BOTH right and left: hands, held props, flashlight beams, and pointing gestures must aim the same way as the face.
+- **Facing direction is computed, not hardcoded:** `dir = sign(target.x - x)` — toward who they speak to, look at, hold, or touch. Every character has a target in every scene.
+- **Hand actions stay on the face side:** scratching a wall, opening a door, shining a light — the object is in front of the character, never behind their back.
+- **Turning is an event, never flicker:** characters turn only at path endpoints or for story reasons, with a 0.2–0.3 s transition; "pacing nervously" = walking with pauses and turns at the edges.
+- **Hero + pet pair:** the pet looks at the hero or at the same target as the hero; when moving together, both face the same direction.
+- Pre-render check: one test frame per scene showing characters and their target — verify "where they look, where hands point" as a dedicated checklist item.
 
-## Черновики дёшево, финал дорого
+## Drafts Cheap, Final Expensive
 
-Пробные кадры, контактные листы и проверочные отрезки — в низком качестве: 960×540 (540×960), 10–15 к/с, только проверяемые куски, быстрый пресет. Полное качество — одна финальная сборка, когда всё проверено. Не перерендеривай весь ролик в финальном качестве ради проверки правки.
+Render test stills, contact sheets, and verification clips at low resolution/frame rate: 960×540 (540×960), 10–15 fps, trimmed to the target segment with a fast preset. Full quality runs once after everything is verified. Never re-render the entire video at full quality just to inspect a small fix.
 
-## Приёмы (как это сделано в коде)
+## Implementation Patterns
 
-- **Детерминизм:** весь ролик — функция `renderAt(t)` на Canvas; любой кадр можно отрисовать отдельно; случайность только через `hash(n)`, без `Math.random()`.
-- **Рендер:** Playwright делает кадры → ffmpeg (`-f image2pipe -c:v mjpeg`, фильтр `scale=in_range=pc:out_range=tv,format=yuv420p`, libx264 CRF 16).
-- **Камера:** намерение по сценам → пружина, предрасчитанная шагом 1/240 с → `camAt(t)` + тряски.
-- **Слои:** каждый слой на своём холсте; motion blur = несколько копий со сдвигом по экранной скорости слоя; DOF = `ctx.filter = blur(...)`.
-- **Звук от картинки:** `getEvents()` отдаёт синхроточки → синтез музыки и SFX (numpy) ровно по ним.
-- **Голос:** TTS → обрезка тишины → сдвиг тона/темпа под слот → приглушение музыки. Слова сверять расшифровкой.
-- **Говорящий персонаж:** рот по огибающей голоса (60 значений/с), брови и кивок от громкости, моргание по таймеру, жесты — позы с плавным переходом 0.3 с.
-- **Время слова** (субтитры, появление надписей): доля слова в *произносимом* тексте → момент, когда накопленная звучащая часть огибающей дошла до этой доли (паузы не считаются).
-- **Вертикаль:** тот же `renderAt` с параметром формата: камера крупнее, интерфейс переразложен, хук сверху, «Часть N+1 →» в конце.
+- **Determinism:** the entire video is a pure function `renderAt(t)` on Canvas; any frame can be rendered standalone; randomness only via `hash(n)`, never `Math.random()`.
+- **Rendering:** Playwright captures frames -> piped to ffmpeg (`-f image2pipe -c:v mjpeg`, filter `scale=in_range=pc:out_range=tv,format=yuv420p`, `libx264` CRF 16).
+- **Camera:** per-scene intent -> critically damped spring precomputed at 1/240 s steps -> `camAt(t)` + impact shakes.
+- **Layers:** each parallax layer renders onto its own offscreen canvas; motion blur = multi-sample offset along the layer's screen velocity; DOF = `ctx.filter = blur(...)`.
+- **Audio from visuals:** `getEvents()` outputs sync timestamps -> music and SFX synthesized in `numpy` directly on those timestamps.
+- **Voice:** TTS -> silence trim -> pitch/tempo fit to slot -> music ducking. Verify spoken words via transcription.
+- **Talking host:** mouth driven by voice amplitude envelope (60 samples/s), eyebrows and head nod driven by loudness, timed blinking, pose transitions over 0.3 s.
+- **Word timing** (subtitles, callouts): word index fraction in the *spoken* text -> timestamp where the cumulative voiced envelope reaches that fraction (silences excluded).
+- **Vertical (`9:16`):** same `renderAt` with format flag: tighter camera framing, reflowed HUD, top hook banner, "Part N+1 ->" outro badge.
 
-Готовые примеры кода: скилл «Йети» (`~/.claude/skills/yeti/template` — мультик-платформер, `extras/promo-host` — говорящий ведущий).
+Ready-to-run reference implementations: Yeti skill (`~/.claude/skills/yeti/template` for 2D platformer animation, `extras/promo-host` for talking host).

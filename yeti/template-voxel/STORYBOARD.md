@@ -1,76 +1,74 @@
-# РЕПКА — кубический мир, объёмное 3D (eti-motion)
+# THE TURNIP (REPKA) — Cube World, 3D Voxels (`eti-motion`)
 
-Формат: 1920×1080@60 (рилсы 1080×1920), 64 с, RU + EN, 150 BPM (доля 0.4 с, такт 1.6 с).
-Движок: three.js r159 (WebGL, перспективная камера, тени, туман), блоки 1×1×1 с пиксельными текстурами 16×16, оверлей интерфейса — 2D-холст с пиксельным шрифтом Press Start 2P (OFL).
-Права: стиль «кубического мира» и игровые механики (генерация мира, хотбар, достижение, полоска силы) — да; чужие герои, мобы, логотип, шрифт и музыка — нет. Все персонажи, предметы, интерфейс и мелодия — свои.
+Format: `1920×1080@60` (reels `1080×1920`), 64 s, RU + EN, 150 BPM (beat 0.4 s, bar 1.6 s).
+Engine: `three.js` r159 (WebGL, perspective camera, shadows, fog), `1×1×1` blocks with `16×16` procedural pixel textures, 2D HUD overlay rendered with `Press Start 2P` (SIL OFL).
+Rights: cube-world style and game mechanics (world generation, hotbar, achievement toast, strength meter) — yes; third-party heroes, mobs, logos, fonts, or music — no. Every character, prop, UI element, and melody is original.
 
-## Нить
+## Thread
+**"Strength is in the chain": every helper, even the smallest, adds the decisive link.** Shown three ways:
+1) the **STRENGTH** bar climbs with each helper (`15 -> 30 -> 45 -> 60 -> 75 -> 99 -> 100%`);
+2) **music layers build up**: Grandpa = bass, Grandma = kick, Granddaughter = hi-hat, Dog = plucks, Cat = lead melody, Mouse = squeaky arpeggio; by the final pull, the full "orchestra" plays;
+3) the bottom **hotbar** fills with team heads.
+The decisive link is the mouse, the tiniest block: camera drops down to macro scale.
 
-**«Сила — в цепочке»: каждый новый, даже самый маленький, добавляет звено.** Это видно трижды:
-1) **полоска «СИЛА»** растёт с каждым помощником (15 → 30 → 45 → 60 → 75 → 99 → 100%);
-2) **музыка собирается по слоям**: дед — бас, бабка — бочка, внучка — хэт, Жучка — щипки, кошка — мелодия, мышка — писклявое арпеджио; к финальному рывку играет весь «оркестр»;
-3) **хотбар** внизу заполняется головами команды.
-Решающее звено — мышка, самый маленький блок: камера опускается к ней до макро.
+## Options -> Choice
 
-## Варианты → выбор
-
-| Сцена | Варианты | Выбор |
+| Scene | Options | Choice |
 |---|---|---|
-| 1. Хук и мир (0–6.4) | 1) титр на чёрном; 2) мир генерируется из пустоты волной блоков, кран-камера; 3) пролёт сквозь облака; 4) экран загрузки «Генерация мира…» | **2 + полоска загрузки из 4**: узнаваемо для игроков, сразу движение; титул «РЕПКА» собирается из падающих блоков в небе |
-| 2. Посадка (6.4–11.2) | 1) дед копает мотыгой; 2) выбор семени в хотбаре → клик → росток; 3) семя летит как предмет | **2** — игровая механика рассказывает сюжет |
-| 3. Рост (11.2–16) | 1) статичная камера; 2) таймлапс: солнце и луна по кругу, тени бегут, облёт; 3) разрез земли с корнем | **2**, а **3** приберегаю как панчлайн в сцене 4 |
-| 4. Дед тянет (16–20.8) | 1) просто рывки; 2) рывки на долях + полоска «СИЛА» 15% и откат; 3) рентген-разрез: передний пласт земли осыпается блоками, а под землёй — ОГРОМНАЯ репка; 4) дед падает | **2 + 3**: разрез объясняет «не может» и смешит; падение — на финал |
-| 5. Помощники (20.8–33.6) | 1) каждый проходит весь цикл заново; 2) один и тот же ритм на 2 такта: зов → прибегает → хватает → строка цепочки → 2 рывка → «НЕ МОГУТ!»; камера с каждым отъезжает дальше; 3) монтаж-склейка | **2**: повтор — суть сказки, а растущий кадр и слои музыки дают эскалацию |
-| 6. Мышка (33.6–38.4) | 1) как все; 2) пауза, все оборачиваются, макро-камера к крошечной мышке, «Пи!»; 3) мышка выбегает из норки-блока | **2 + 3** — комическая пауза перед кульминацией |
-| 7. Финальный рывок (38.4–46.4) | 1) общий план; 2) проезд камеры вдоль цепочки от мышки к репке под голос «Мышка за кошку…», пары подсвечиваются по словам; полоска 75→99% и застревает | **2** |
-| 8. Вытянули! (46.4–51.2) | 1) репка выскакивает, все падают; 2) репка взлетает в небо и падает обратно; 3) взрыв блоков земли; 4) стоп-кадр с «Достижением» | **1+2+3+4**: замедление ×0.35, взрыв блоков, домино падения, тост «ДОСТИЖЕНИЕ ПОЛУЧЕНО», приземление с ударом |
-| 9. Праздник (51.2–57.6) | 1) все прыгают вокруг репки на долях, закат, салют из цветных блоков; 2) пир за столом; 3) репку режут на блоки | **1** |
-| 10. Финал (57.6–64) | 1) кран вверх в небо + табло «РЕПКУ ТЯНУЛИ» с головами и галочками на долях; 2) титр | **1** (рифма с «Колобок ушёл от») |
+| 1. Hook & World (0–6.4) | 1) title on black; 2) world generates from void in a block wave, crane cam; 3) cloud flythrough; 4) loading screen "Generating World..." | **2 + 4-stage loading bar**: instant gamer recognition and motion; "THE TURNIP" builds from falling sky blocks |
+| 2. Planting (6.4–11.2) | 1) grandpa digs with hoe; 2) select seed in hotbar -> click -> sprout; 3) seed flies in | **2** — game UI tells the story |
+| 3. Growth (11.2–16) | 1) static cam; 2) timelapse: sun & moon orbit, shadows race, orbit cam; 3) underground root cutaway | **2**, saving **3** as the punchline in scene 4 |
+| 4. Grandpa Pulls (16–20.8) | 1) plain tugs; 2) rhythmic tugs on beats + STRENGTH 15% bar & snapback; 3) X-ray cutaway: front dirt layer crumbles, revealing a GIANT turnip underground; 4) grandpa falls | **2 + 3**: cutaway explains *why* it won't budge with visual comedy; save the fall for the finale |
+| 5. Helpers (20.8–33.6) | 1) full cycle per helper; 2) tight 2-bar loop: call -> run in -> grab -> chain label -> 2 tugs -> "NO BUDGE!"; camera pulls wider each time; 3) montage cut | **2**: repetition is the core of the fairy tale while widening framing & layered music escalate |
+| 6. Mouse (33.6–38.4) | 1) same as others; 2) pause, everyone turns, macro cam to tiny mouse, "Squeak!"; 3) mouse pops from burrow block | **2 + 3** — comedic beat before the climax |
+| 7. Final Pull (38.4–46.4) | 1) wide shot; 2) camera glides along the chain from mouse to turnip while narrator recites the chain, pairs highlight on cue; bar stalls `75->99%` | **2** |
+| 8. Out It Pops! (46.4–51.2) | 1) turnip pops, everyone tumbles; 2) turnip rockets skyward and lands back; 3) dirt block explosion; 4) freeze frame with Achievement | **1+2+3+4**: `×0.35` slow-mo, block explosion, domino tumble, "ACHIEVEMENT UNLOCKED" toast, ground thud |
+| 9. Celebration (51.2–57.6) | 1) everyone jumps on beats at sunset, voxel fireworks; 2) feast table; 3) slicing turnip into blocks | **1** |
+| 10. Finale (57.6–64) | 1) sky crane up + scoreboard "TURNIP CREW" with heads and checkmarks on beats; 2) text card | **1** (rhymes visually with Kolobok's scoreboard) |
 
-## План-карточки (время, с)
+## Shot Cards (Time, s)
 
-| t | Камера | Действие | Текст / интерфейс | Звук |
+| t | Camera | Action | Text / UI | Audio |
 |---|---|---|---|---|
-| 0.0 | низко у грядки, блоки вырастают вокруг | волна генерации из центра | «ГЕНЕРАЦИЯ МИРА… 0→100%» | щелчки блоков на восьмых, эмбиент |
-| 2.4 | кран вверх-назад к общему плану | изба, деревья, забор, облака | — | арпеджио |
-| 3.2 | общий | в небе падают блоки → «РЕПКА» | «КУБИЧЕСКАЯ СКАЗКА» | удар на каждую букву |
-| 6.4 | средний, ведём деда | дед выходит из избы к грядке | хотбар появляется, слот «семя» | шаги по траве, полька |
-| 7.4 | — | — | — | **n1** «Посадил дед репку.» |
-| 9.6 | крупно | рука → семя на грядку → росток | — | «клик»-посадка, искры |
-| 11.2 | облёт, таймлапс | день-ночь ×1.5, репка растёт ступенями на долях | «ДЕНЬ 1… 2… 3» | вжухи роста, арпеджио |
-| 12.8 | — | — | — | **n2** «Выросла репка большая-пребольшая!» |
-| 15.2 | низкий ракурс снизу вверх | огромная ботва | — | удар |
-| 16.0 | сбоку | дед хватает ботву, 3 рывка (16.8/17.6/18.4) | «ЭХ!» на рывках, «СИЛА 15%» | **n3** «Тянет-потянет — вытянуть не может!», кряхтение |
-| 19.2 | отъезд + разрез | передний пласт земли осыпается: под землёй гигантская репка | «…НЕ МОЖЕТ!» | «провал» |
-| 20.8 | — | дед машет к избе | чат «<Дед> Бабка, помогай!» | **d1**, слой баса |
-| 21.6–24.0 | отъезд левее | бабка бежит, хватает деда, 2 рывка, «НЕ МОГУТ!» | строка «БАБКА ЗА ДЕДКУ», СИЛА 30% | + бочка |
-| 24.0 | — | внучка | «ВНУЧКА ЗА БАБКУ», 45% | **b1** «Внучка, сюда!», + хэт |
-| 27.2 | — | Жучка | «ЖУЧКА ЗА ВНУЧКУ», 60% | **v1** «Жучка, ко мне!», + щипки |
-| 30.4 | — | кошка | «КОШКА ЗА ЖУЧКУ», 75% | **z1** «Гав! Кошка, сюда!», + мелодия |
-| 33.6 | все оборачиваются; камера к земле | норка-блок, выбегает мышка | — | **k1** «Мяу! Мышка, выручай!» |
-| 35.6 | макро на мышку | мышка хватает кошачий хвост | «МЫШКА ЗА КОШКУ» | **m1** «Пи! Иду-иду!», + арпеджио |
-| 38.4 | проезд вдоль цепочки от мышки к репке | рывки на каждую долю, пары подсвечиваются | полоска 75→99% и застревает | **n4** «Мышка за кошку… дедка за репку», весь оркестр, дробь |
-| 44.2 | средний | последний рывок | — | **n5** «Тянут-потянут — и вытянули репку!» |
-| 46.4 | низкий ракурс, замедление ×0.35 | репка вылетает, взрыв блоков, все падают домино | СИЛА 100%, тост «ДОСТИЖЕНИЕ ПОЛУЧЕНО: Вытянули репку!» | крэш, «плёнка» тормозит |
-| 48.8 | общий | репка падает обратно, удар | — | БУМ, победный джингл |
-| 51.2 | облёт на закате | все прыгают на долях, салют из блоков | — | весёлая полька |
-| 55.0 | — | — | — | **n6** «Тут и сказке конец.» |
-| 57.6 | кран вверх | — | табло «РЕПКУ ТЯНУЛИ:» 6 голов + ✓ на долях, «РЕПКА ✓» | финальный аккорд |
-| 63.6 | — | затемнение | — | — |
+| 0.0 | low by garden bed, blocks rise around | generation wave from center | "GENERATING WORLD... 0->100%" | block clicks on eighth notes, ambient |
+| 2.4 | crane up/back to wide | cottage, trees, fence, clouds | — | arpeggio |
+| 3.2 | wide | falling sky blocks form title | "A BLOCK FAIRY TALE" | thud per letter |
+| 6.4 | medium tracking grandpa | grandpa walks from cottage to bed | hotbar appears, "seed" slot | grass footsteps, polka |
+| 7.4 | — | — | — | **n1** "Grandpa planted a turnip." |
+| 9.6 | close-up | hand -> seed onto soil -> sprout | — | click-plant, sparkles |
+| 11.2 | orbit timelapse | day-night ×1.5, turnip grows in stepped beats | "DAY 1... 2... 3" | growth whooshes, arpeggio |
+| 12.8 | — | — | — | **n2** "The turnip grew enormous!" |
+| 15.2 | low angle looking up | towering leaves | — | impact |
+| 16.0 | side | grandpa grabs leaves, 3 tugs (16.8/17.6/18.4) | "UGH!" on tugs, "STRENGTH 15%" | **n3** "He pulled and pulled—couldn't pull it out!", grunts |
+| 19.2 | pullback + cutaway | front dirt layer crumbles: giant turnip below | "...NO BUDGE!" | fail trombone |
+| 20.8 | — | grandpa waves to cottage | chat `<Grandpa> Grandma, help!` | **d1**, bass layer |
+| 21.6–24.0 | pull wider left | grandma runs in, grabs grandpa, 2 tugs, "NO BUDGE!" | "GRANDMA BEHIND GRANDPA", STRENGTH 30% | + kick drum |
+| 24.0 | — | granddaughter joins | "GRANDDAUGHTER BEHIND GRANDMA", 45% | **b1** "Granddaughter, here!", + hi-hat |
+| 27.2 | — | dog joins | "DOG BEHIND GRANDDAUGHTER", 60% | **v1** "Pup, come help!", + plucks |
+| 30.4 | — | cat joins | "CAT BEHIND DOG", 75% | **z1** "Woof! Kitty, over here!", + melody |
+| 33.6 | all turn; cam drops to ground | burrow block opens, mouse pops out | — | **k1** "Meow! Mouse, save us!" |
+| 35.6 | macro on mouse | mouse grabs cat's tail | "MOUSE BEHIND CAT" | **m1** "Squeak! Coming!", + arpeggio |
+| 38.4 | glide along chain from mouse to turnip | beat-synced tugs, pairs highlight | bar climbs `75->99%` and stalls | **n4** chain recitation, full orchestra, drumroll |
+| 44.2 | medium | final heave | — | **n5** "One last pull—and out popped the turnip!" |
+| 46.4 | low angle, `×0.35` slow-mo | turnip launches, dirt explodes, domino tumble | STRENGTH 100%, toast "ACHIEVEMENT UNLOCKED: Pulled the Turnip!" | crash, tape slowdown |
+| 48.8 | wide | turnip lands back with thud | — | BOOM, victory jingle |
+| 51.2 | sunset orbit | all jump on beats, block fireworks | — | upbeat polka |
+| 55.0 | — | — | — | **n6** "And that's the end of the tale." |
+| 57.6 | sky crane up | — | scoreboard with 6 heads + ✓ on beats, "TURNIP ✓" | final chord |
+| 63.6 | — | fade out | — | — |
 
-## Рилсы (4 части)
+## Reels (4 Parts)
 
-| Часть | Время | Начало (событие) | Конец (крючок) | Хук RU / EN |
+| Part | Time | Start (Action) | End (Hook) | Hook EN / RU |
 |---|---|---|---|---|
-| 1 | 0.0–16.0 | генерация мира | огромная ботва | «СКАЗКА В КУБИЧЕСКОМ МИРЕ» / «A FAIRY TALE IN A BLOCK WORLD» |
-| 2 | 15.6–30.4 | дед хватает ботву | «Гав! Кошка, сюда!» | «РЕПКА НЕ ПОДДАЁТСЯ!» / «THE TURNIP WON'T BUDGE!» |
-| 3 | 30.0–46.4 | кошка прибегает | застряли на 99% | «ВСЯ НАДЕЖДА НА МЫШКУ» / «IT'S ALL UP TO THE MOUSE» |
-| 4 | 46.0–64.0 | репка вылетает | конец сказки | «ВЫТЯНУЛИ?!» / «DID THEY DO IT?!» |
+| 1 | 0.0–16.0 | world generation | towering leaves | "A FAIRY TALE IN A BLOCK WORLD" / "СКАЗКА В КУБИЧЕСКОМ МИРЕ" |
+| 2 | 15.6–30.4 | grandpa grabs leaves | "Woof! Kitty, over here!" | "THE TURNIP WON'T BUDGE!" / "РЕПКА НЕ ПОДДАЁТСЯ!" |
+| 3 | 30.0–46.4 | cat runs in | stuck at 99% | "IT'S ALL UP TO THE MOUSE" / "ВСЯ НАДЕЖДА НА МЫШКУ" |
+| 4 | 46.0–64.0 | turnip rockets out | end of tale | "DID THEY DO IT?!" / "ВЫТЯНУЛИ?!" |
 
-## Персонажи (свои, воксельные)
-
-- **Дед** — седые волосы, большая белая борода блоком, густые брови, красная рубаха с поясом, серо-синие штаны.
-- **Бабка** — красный платок в белый горошек, зелёный сарафан, румяные щёки.
-- **Внучка** — светлые косы-блоки, синий сарафан, красная лента.
-- **Жучка** — чёрная собака с белой грудью и мордой; **кошка** — рыжая полосатая; **мышка** — серая крошка с розовыми ушами и длинным хвостом.
-- **Репка** — воксельная (полублоки), сверху фиолетовая, книзу кремовая, корешок, крупная ботва из стеблей-блоков.
+## Original Voxel Characters
+- **Grandpa** — grey hair, blocky white beard, thick brows, red belted shirt, grey-blue trousers.
+- **Grandma** — red polka-dot headscarf, green sundress, rosy cheeks.
+- **Granddaughter** — blonde blocky braids, blue dress, red ribbon.
+- **Dog** — black dog with white chest and muzzle; **Cat** — orange tabby; **Mouse** — tiny grey critter with pink ears and long tail.
+- **Turnip** — multi-slab voxel, purple top fading to cream base, root tip, huge blocky leaf crown.

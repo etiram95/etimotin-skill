@@ -1,32 +1,32 @@
-# КОЛОБОК — 2D-платформер в духе «скоростных холмов» (eti-motion)
+# KOLOBOK — 2D Platformer in "High-Speed Hills" Style (`eti-motion`)
 
-Бриф: мульт-анимация, Колобок проходит 2D-мир, похожий на мир Соника (холмы с шахматной землёй, петли, пружины, кольца, параллакс, скорость), сюжет — оригинальная сказка (дед и баба → заяц → волк → медведь → лиса съела). Формат: MP4 1920×1080, 60 fps, H.264/yuv420p, AAC. Длительность ~64 с. Персонажи, мир, музыка — оригинальные (никаких ассетов/логотипов Sega).
+Brief: animated cartoon where Kolobok rolls through a 2D Sonic-inspired world (checkered hill terrain, loops, springs, collectibles, parallax, speed), following the original folk tale (Grandpa & Grandma -> Hare -> Wolf -> Bear -> Fox eats him). Format: MP4 1920×1080, 60 fps, H.264/`yuv420p`, AAC. Duration ~64 s. All characters, world props, and music are 100% original (zero Sega assets or logos).
 
-## Единая нить
-**Колобок жив, пока катится.** Скорость = его сила: каждый зверь проигрывает бегу. Лиса побеждает не силой, а лестью: она заставляет его ОСТАНОВИТЬСЯ. Монтажная грамматика это доказывает: камера и параллакс непрерывно бегут всю историю, а в лисьей сцене мир впервые замедляется — музыка тормозит как плёнка, параллакс замирает, таймер HUD стоит → «АМ!». Кумулятивная песня («я от дедушки ушёл…») растёт в HUD как список побеждённых «боссов».
+## Unifying Thread
+**Kolobok is alive while rolling.** Speed is his superpower: every predator loses to momentum. The Fox wins not by strength, but by flattery: she convinces him to STOP. Editing grammar proves the thesis: the camera and parallax race continuously throughout the story, until the Fox scene where the world slows down for the first time — music drags like tape stopping, parallax freezes, HUD timer halts -> "SNAP!". His cumulative song ("I rolled away from Grandpa...") grows on the HUD like a defeated-boss checklist.
 
-Мир: «Сказочные холмы» — шахматная земля, петли и пружины, но вместо колец — золотые бублики, вместо пальм — берёзы, подсолнухи, резные столбы, изба с наличниками, луковичный купол вдали. Зоны меняют палитру: день → сумеречный бор → золотой водопад → закат.
+World: "Fairy Hills" — checkered earth, loops, and springs, but golden bagels instead of rings, birch trees and sunflowers instead of palms, carved wooden posts, cottage with shutters, and an onion dome on the horizon. Zones shift palettes: daylight -> twilight pine woods -> golden waterfall -> sunset.
 
-## Сцены (варианты → выбор)
+## Scenes (Options -> Choice)
 
-| # | Время | Варианты | Выбор и почему |
+| # | Time | Options | Choice & Rationale |
 |---|---|---|---|
-| 1 Жили-были | 0–6.4 | (a) титр на чёрном; (b) кран с неба сквозь облака к избе, рукописный титр в небе; (c) книга-сказка открывается в игровой уровень; (d) пиксельный «загрузочный экран» | **b** — сразу показывает мир и глубину, непрерывное движение камеры |
-| 2 Испекла | 6.4–11.2 | (a) баба месит тесто; (b) буквы «по амбару помела, по сусекам поскребла» из муки закручиваются вихрем в шар теста → вспышка печи → золотой; (c) таймер духовки; (d) колобок «падает» из облака | **b** — типографика буквально становится героем |
-| 3 Старт | 11.2–13.6 | (a) колобок просто катится; (b) прыжок с окна + титул-карта зоны с цветными полосами на сильной доле; (c) счёт 3-2-1; (d) дед с бабой кричат | **b** — драйв, музыкальный «дроп» совпадает с приземлением |
-| 4 Холмы | 12.8–19.2 | (a) прямой бег; (b) бублики + петля + пружина, камера наклоняется по склону; (c) погоня за бабочкой; (d) прыжки по платформам | **b** — показывает «соник-мир» и скорость |
-| 5 Заяц | 19.2–28.8 | (a) заяц прыгает сверху; (b) угрозы падают тяжёлыми красными буквами и строят стену на дороге, песня вылетает слогами изо рта в небо, колобок спин-дэшем пробивает стену и проскакивает под прыгнувшим зайцем; (c) заяц-шахматный «босс»; (d) диалог пузырями | **b** — буквы как физические объекты, причинное действие |
-| 6 Волк | 28.8–38.4 | (a) то же что заяц; (b) волк выскакивает из бора, угроза прорастает «клыками-буквами», колобок отскакивает пружиной над прыжком волка и уходит в петлю — волк срывается с её верха; (c) погоня в туннеле; (d) волк ловит сетью | **b** — новая механика (пружина+петля), комичная гравитация |
-| 7 Медведь | 38.4–48 | (a) медведь бежит; (b) рёв обрушивает гигантские буквы, удар лапой → ударная волна запускает колобка в огромный полёт над водопадом, улей падает медведю на голову; (c) медведь садится; (d) мёд-ловушка | **b** — масштаб и «большой воздух», широкий отъезд камеры |
-| 8 Лиса | 48–58.4 | (a) лиса ловит прыжком; (b) лесть розовой лентой рукописных слов обвивает колобка и поднимает на нос; мир, музыка и таймер замедляются; (c) лиса предлагает переправу; (d) лиса в маске | **b** — визуализирует главную нить: остановка = гибель |
-| 9 АМ! | 58.4–64 | (a) затемнение; (b) хлопок пасти → чёрный кадр, огромное «АМ!» рассыпается крошками, затем табло «ушёл от: …, лиса ✗» и «Тут и сказке конец»; (c) Game Over; (d) мораль текстом | **b** — честный финал сказки, читаемый последний кадр |
+| 1 Once upon a time | 0–6.4 | (a) title on black; (b) sky crane down through clouds toward cottage, handwritten sky title; (c) storybook opens into level; (d) pixel loading screen | **b** — establishes world depth immediately with continuous camera motion |
+| 2 Baked | 6.4–11.2 | (a) grandma kneads dough; (b) flour letters "swept the barn, scraped the bin" swirl into a dough ball -> oven flash -> golden bun; (c) oven timer; (d) bun drops from cloud | **b** — typography literally becomes the hero |
+| 3 Launch | 11.2–13.6 | (a) simply rolls away; (b) windowsill leap + colorful zone title card landing on the downbeat; (c) 3-2-1 countdown; (d) elders shouting | **b** — high energy, musical drop syncs with landing |
+| 4 Hills | 12.8–19.2 | (a) flat run; (b) golden bagels + loop-de-loop + spring, camera tilts with slope; (c) chasing a butterfly; (d) platform hops | **b** — showcases high-speed platformer physics |
+| 5 Hare | 19.2–28.8 | (a) hare drops from above; (b) threats fall as heavy red letters forming a wall, song syllables launch skyward, Kolobok spin-dashes through the wall and under the leaping hare; (c) chess boss; (d) speech bubbles | **b** — letters as physical obstacles, causal action |
+| 6 Wolf | 28.8–38.4 | (a) repeat hare; (b) wolf lunges from woods, threat grows as "fang-letters", Kolobok bounces off a spring over the wolf and enters a loop — wolf flies off the top; (c) tunnel chase; (d) net trap | **b** — new mechanic (spring + loop), comedic gravity |
+| 7 Bear | 38.4–48 | (a) bear chases; (b) roar drops giant letters, paw slam -> shockwave launches Kolobok flying across a waterfall, beehive drops onto bear's head; (c) bear sits; (d) honey trap | **b** — scale and big air, wide camera pullback |
+| 8 Fox | 48–58.4 | (a) fox pounces; (b) pink ribbon of handwritten flattery wraps Kolobok and lifts him onto her nose; world, music, and timer slow down; (c) river crossing; (d) masked fox | **b** — visualizes the core thread: stopping = defeat |
+| 9 SNAP! | 58.4–64 | (a) fade to black; (b) jaw snap -> black frame, giant "SNAP!" shatters into crumbs, then scoreboard "escaped: ..., fox ✗" and "The End"; (c) Game Over; (d) text moral | **b** — faithful fairy-tale ending, crisp final frame |
 
-## План-карточки (кратко)
-- Камера: кран → наезд в окно → вылет за колобком → сопровождение с опережением по скорости, наклон по склону/петле, в диалогах — медленная дуга и наезд на говорящего; тряска на ударах; на лисе — замедление и наезд до крупного плана (DOF).
-- Слои: небо/солнце → дальние горы и купол (0.1) → облака (0.15) → холмы с берёзами (0.35–0.6) → трасса, звери, бублики (1.0) → передний план трава/цветы (1.5, размыт DOF). Motion blur — смаз каждого слоя по его экранной скорости; колобок резкий при сопровождении, смазан в спин-дэше.
-- Типографика: рукописные (Marck Script) — сказочные строки и лесть лисы; красные Impact — угрозы зверей (физически падают/растут/рушатся); золотой Montserrat Black — песня колобка слогами в такт мелодии; HUD и титулы — курсив Montserrat Black.
-- Звук: оригинальная музыка 150 BPM (гусли-переборы во вступлении → игровая тема → минор у волка → тяжёлые барабаны у медведя → музыкальная шкатулка у лисы с «остановкой плёнки» → тишина → «АМ!» → финальная каденция). SFX: бублики, прыжки, пружина, занос, удары букв, спин-дэш, щелчок пасти, рёв, ударная волна, улей, лента, хруст.
-- Синхроточки: дроп 11.2 = приземление; удары букв на долях; слоги песни = ноты мелодии; спин-дэш 27.6 / пружина 35.3 / удар лапы 45.2 = акценты; 58.4 «АМ!» = обрыв музыки.
+## Shot Cards (Summary)
+- Camera: sky crane -> zoom into window -> launch behind Kolobok -> lead-ahead tracking, slope/loop tilt, subtle arc & push-in on speaker during encounters; impact shakes; slow-motion push-in to close-up DOF on Fox.
+- Layers: sky/sun -> distant peaks & dome (0.1) -> clouds (0.15) -> birch hills (0.35–0.6) -> track, characters, bagels (1.0) -> foreground grass/flowers (1.5, DOF blurred). Per-layer motion blur proportional to screen velocity; Kolobok stays sharp while tracked and blurs during spin-dash.
+- Typography: handwritten (`Marck Script`) for tale lines & fox flattery; red `Impact` for physical falling/growing threats; gold `Montserrat Black` for Kolobok's sung syllables synced to melody notes; italic `Montserrat Black` for HUD & zone cards.
+- Audio: original 150 BPM score (folk pluck intro -> main theme -> minor key for Wolf -> heavy drums for Bear -> music box with tape-stop slowdown for Fox -> silence -> "SNAP!" -> closing cadence). SFX: pickups, jumps, spring, skid, letter thuds, spin-dash, jaw snap, roar, shockwave, beehive, ribbon, crunch.
+- Sync points: beat drop at 11.2 = landing; letter impacts on beats; song syllables = melody notes; spin-dash 27.6 / spring 35.3 / paw slam 45.2 = accents; 58.4 "SNAP!" = music cutoff.
 
-## Главный риск и проба
-Скорость рендера 1080p60 с послойным motion blur в headless Chromium и читаемость рисованных персонажей. Проба: несколько кадров разных сцен + замер времени кадра до полного рендера.
+## Main Risk & Test
+Render speed at 1080p60 with per-layer motion blur in headless Chromium and legibility of hand-drawn characters. Probe: render a few frames across varied scenes and measure per-frame time before launching the full render.

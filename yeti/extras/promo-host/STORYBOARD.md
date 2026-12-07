@@ -1,21 +1,21 @@
-# Промо «Йети» — раскадровка (eti-motion: 3–5 вариантов → выбор)
+# Yeti Promo — Storyboard (`eti-motion`: 3–5 Options -> Choice)
 
-Нить: «одна команда → целый мультик». Ведущий — сантехник, значит конвейер = трубы: перед каждым шагом по трубе в монитор пролетает светящийся сгусток.
-Формат 1080×1920@60, ≤59 с, RU. Голос Gemini TTS (Puck), lip-sync по огибающей.
+Thread: "one command -> a full cartoon". Since the host is a plumber, the pipeline is literally pipes: before each step, a glowing pulse shoots through a pipe into the monitor.
+Format: `1080×1920@60`, ≤ 59 s. Voice: Gemini TTS (`Puck`), envelope-driven lip-sync.
 
-| Сцена | Варианты | Выбор |
+| Scene | Options | Choice |
 |---|---|---|
-| Ведущий | 1) похожий на известного сантехника — нельзя (чужой IP); 2) робот; 3) Йети-ведущий; 4) свой сантехник Гоша: оранжевая кепка с гаечным ключом, бирюзовый комбинезон, усы-облако | 4 — узнаваемый жанр, свой дизайн |
-| Студия | 1) пустой фон; 2) кирпич + трубы + монитор + «В ЭФИРЕ»; 3) игровой уровень | 2 — трубы рифмуются с «конвейером» |
-| h1 хук | 1) только текст; 2) кадры «Колобка»; 3) ретро-сетка + слова по одному + штамп «ОДНОЙ КОМАНДОЙ» | 3 — «Колобок» бережём для h2 как ответ |
-| h2 Колобок | 1) стоп-кадры; 2) живые 5 кусков по 1.2 с, склейки на долях + штамп «СОБРАЛ CLAUDE» | 2 |
-| h3 шаг 1 | 1) логотип; 2) три карточки механик с галочками | 2 |
-| h4 шаг 2 | 1) текст; 2) терминал, команда печатается со звуком клавиш | 2 |
-| h5 что делает | 1) список; 2) 4 плитки с живыми иконками (код, параллакс-слои, волна голоса, ноты) | 2 |
-| h6 проверка | 1) лупа; 2) контактный лист: сканер, ✗ → ✓ | 2 |
-| h7 выдача | 1) цифры; 2) настоящие кадры: 2 широких + 8 вертикальных + SRT | 2 |
-| h8 важно | 3 фазы: OPUS 5.5 штампом → «ссылка в описании» со стрелкой → тизер «Репка» из кубиков (собирается блоками) | — |
-| Аутро | кнопка «Подписаться» нажимается, колокольчик | — |
+| Host | 1) lookalike of a famous plumber — forbidden (third-party IP); 2) robot; 3) Yeti host; 4) original Gosha the Plumber: orange cap with wrench, teal overalls, cloud mustache | **4** — instantly readable genre, 100% original design |
+| Studio | 1) blank backdrop; 2) brick + pipes + monitor + "LIVE"; 3) game level | **2** — pipes reinforce the pipeline metaphor |
+| h1 hook | 1) text only; 2) Kolobok clips; 3) retro grid + word-by-word reveal + "ONE COMMAND" stamp | **3** — saves Kolobok as the payoff for h2 |
+| h2 Kolobok | 1) still frames; 2) 5 live 1.2 s clips cut on beats + "BUILT BY CLAUDE" stamp | **2** |
+| h3 step 1 | 1) logo; 2) three mechanic cards with checkmarks | **2** |
+| h4 step 2 | 1) plain text; 2) terminal typing command with keyboard clicks | **2** |
+| h5 what it builds | 1) bullet list; 2) 4 tiles with animated icons (code, parallax layers, voice wave, music notes) | **2** |
+| h6 QA audit | 1) magnifying glass; 2) contact sheet: scanner sweep, `✗ -> ✓` | **2** |
+| h7 output | 1) numbers; 2) real frames: 2 widescreen + 8 vertical + `.srt` | **2** |
+| h8 closing | 3 phases: OPUS 5.5 stamp -> "link in description" arrow -> voxel "Turnip" teaser assembling block-by-block | — |
+| Outro | Subscribe button press + notification bell | — |
 
-Камера: лёгкий наезд на каждой реплике + толчок на смене, тряска на штампах. Субтитры крупно, по 2–4 слова, текущее слово жёлтое.
-Звук: лёгкий бит C–G–Am–F, к выдаче — драйвовее; вжух на каждой смене экрана, «поп» на плитках, клавиши в терминале.
+Camera: gentle push-in per line + punch on monitor switch, shake on stamps. Subtitles large, 2–4 words per chunk, active word highlighted yellow.
+Audio: upbeat `C–G–Am–F` groove ramping up toward delivery; whoosh on each monitor cut, pop on tiles, mechanical clicks in terminal.

@@ -1,32 +1,32 @@
-# Карта story.js (на примере «Колобка»)
+# `story.js` Architecture Map (Using "Kolobok" as Reference)
 
-Порядок в файле и что с этим делать в новом мультике. ДВИЖОК — оставить; СЮЖЕТ — переписать.
+Section order inside `story.js` and what to do for a new cartoon. ENGINE = keep; STORY = rewrite.
 
-| Блок | Что это | Новый мультик |
+| Block | Purpose | New Cartoon |
 |---|---|---|
-| `QS, VERT, PART, W, H, FPS, DUR` | формат (16:9 / `?fmt=v` 9:16), часть рилса, длительность | ДВИЖОК; поменять `DUR` |
-| `S = {ru, en}[LANG]` | ВСЕ строки на экране + `hooks` рилсов, `part` | СЮЖЕТ: заполнить ru и en |
-| `PARTS` | 4 отрезка [t0, t1] для рилсов (≤20 с, с перекрытием 0.4 с) | СЮЖЕТ |
-| `T`, `VK`, `vel`, `U` | тайминг событий; скорость героя по ключам → путь `U(t)` | СЮЖЕТ (стиль бега/ходьбы) |
-| `hills, FLATS, ground, LOOPS, track` | рельеф (выравнивание под сценами), петли, трек | СЮЖЕТ/стиль игры |
-| `initWorld` | позиции сцен (`KH/HX…`), прыжки, пружины, бублики, пыль, тряски, события `EV` | СЮЖЕТ |
-| `kState/kFace/drawKolobok` | состояние героя от `t` (поза, сквош, лицо) и рисование | СЮЖЕТ (свой герой) |
-| `E, P, eye, stars` | мульт-примитивы с обводкой | ДВИЖОК |
-| `hareState/drawHare…drawFox` | персонажи: состояние(t) + рисование | СЮЖЕТ |
-| `PAL, palAt, zoneF` | палитры зон и плавный переход по x мира | СЮЖЕТ (цвета) |
-| `setWorld/setLayer/viewX` | камера мира и параллакс-слои (f = 0.1…1.55) | ДВИЖОК |
-| `drawSky/Far/Mid/Props/Terrain/Fg` | фон, горы, холмы с деревьями, реквизит, земля, передний план с DOF | СТИЛЬ ИГРЫ (перерисовать мотивы) |
-| `glyph, fit, measure, letters, songLine, curSyl` | типографика: буква с обводкой, подгон размера, буквы-объекты, слоги песни | ДВИЖОК |
-| `initText/drawWorldText/drawSongTok` | тексты-события (стены угроз, песня, припевы) | СЮЖЕТ |
-| `pathPts/atLen/drawFoxText` | текст по кривой (лента), в вертикали — блоком | ДВИЖОК + сюжет |
-| `badge, drawHUD` | игровая панель (время, счётчик, «ушёл от») | СЮЖЕТ (подписи), ДВИЖОК (вёрстка) |
-| `zoneCard/zoneCardV` | титул и карточки зон (16:9 и 9:16) | ДВИЖОК |
-| `drawIntroText/drawAM` | вступительный титр, финальный удар + табло | СЮЖЕТ (тексты) |
-| `drawReel` | рилс: плашка «Часть N/4», хук 2.4 с, «Часть N+1 →» | ДВИЖОК |
-| `camIntent` | намерение камеры по сценам (общий план, диалог, полёт, крупный) | СЮЖЕТ |
-| `initCamera/camRaw/shakeAt/camAt` | критически демпфированная пружина (предрасчёт), тряски; в вертикали z×0.8, y−100 | ДВИЖОК |
-| `LY, comp, SHUT` | слои-холсты и motion blur по экранной скорости каждого слоя | ДВИЖОК |
-| `renderAt(t)` | сборка кадра: небо → дальний → средний → мир → герой → мировой текст → передний план → свет → UI → финал → виньетка → рилс | ДВИЖОК (список вызовов — сюжет) |
-| `getEvents()` | синхроточки для звука: `{t, type, …}` + слоги песни `syl` | ДВИЖОК |
+| `QS, VERT, PART, W, H, FPS, DUR` | format (`16:9` / `?fmt=v` `9:16`), reel part index, duration | ENGINE; update `DUR` |
+| `S = {ru, en}[LANG]` | ALL on-screen strings + reel `hooks`, `part` labels | STORY: fill `ru` and `en` |
+| `PARTS` | 4 `[t0, t1]` intervals for reels (≤ 20 s, 0.4 s overlap) | STORY |
+| `T`, `VK`, `vel`, `U` | event timestamps; hero velocity keyframes -> path `U(t)` | STORY (run/walk style) |
+| `hills, FLATS, ground, LOOPS, track` | terrain profile (flattened under scenes), loops, track | STORY / game style |
+| `initWorld` | scene positions (`KH/HX...`), jumps, springs, collectibles, dust, shakes, `EV` events | STORY |
+| `kState/kFace/drawKolobok` | hero state from `t` (pose, squash, face) and rendering | STORY (your hero) |
+| `E, P, eye, stars` | outlined cartoon drawing primitives | ENGINE |
+| `hareState/drawHare...drawFox` | NPCs: `state(t)` + rendering | STORY |
+| `PAL, palAt, zoneF` | zone color palettes and smooth transition by world `x` | STORY (colors) |
+| `setWorld/setLayer/viewX` | world camera and parallax layers (`f = 0.1...1.55`) | ENGINE |
+| `drawSky/Far/Mid/Props/Terrain/Fg` | sky, mountains, hills/trees, props, terrain, DOF foreground | GAME STYLE (redraw motifs) |
+| `glyph, fit, measure, letters, songLine, curSyl` | typography: outlined glyphs, width fitting, physical letters, song syllables | ENGINE |
+| `initText/drawWorldText/drawSongTok` | text events (threat walls, sung lines, refrains) | STORY |
+| `pathPts/atLen/drawFoxText` | curved ribbon text; stacked block in vertical mode | ENGINE + story |
+| `badge, drawHUD` | game HUD (timer, counter, defeated list) | STORY (labels), ENGINE (layout) |
+| `zoneCard/zoneCardV` | title & zone cards (`16:9` and `9:16`) | ENGINE |
+| `drawIntroText/drawAM` | opening title, finale impact + scoreboard | STORY (copy) |
+| `drawReel` | reel overlay: "Part N/4" pill, 2.4 s hook, "Part N+1 ->" | ENGINE |
+| `camIntent` | camera intent per scene (wide, dialogue, flight, close-up) | STORY |
+| `initCamera/camRaw/shakeAt/camAt` | critically damped spring (precomputed), shakes; vertical `z×0.8, y−100` | ENGINE |
+| `LY, comp, SHUT` | offscreen layer canvases and per-layer screen-velocity motion blur | ENGINE |
+| `renderAt(t)` | frame composition: sky -> far -> mid -> world -> hero -> world text -> foreground -> lighting -> UI -> finale -> vignette -> reel | ENGINE (call list = story) |
+| `getEvents()` | audio sync points: `{t, type, ...}` + song syllables `syl` | ENGINE |
 
-Правила: всё — функция от `t` (детерминизм, любой кадр отдельно); шум только `hash()`; тексты в мировых координатах рисуются в отдельный резкий слой; персонажи — состояние(t) отдельно от рисования; позиции сцен вычисляются из пути героя, а не руками.
+Rules: everything is a pure function of `t` (deterministic, any frame standalone); noise only via `hash()`; world-space text renders on a crisp dedicated layer; character `state(t)` stays separate from drawing; scene coordinates are derived from the hero's path, not placed by hand.

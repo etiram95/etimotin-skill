@@ -1,44 +1,44 @@
-# Сказки × игровые стили (банк идей)
+# Fairy Tales × Game Styles (Idea Bank)
 
-Сюжет — оригинальная сказка; игра — только стиль и механики (свои персонажи и предметы).
+Storyline = original public-domain fairy tale; game = visual style and mechanics only (original characters and items).
 
-## Русские
-| Сказка | Стиль | Почему ложится |
+## Slavic & Eastern European Tales
+| Story | Game Style | Why It Fits |
 |---|---|---|
-| Репка | кубический мир (Майнкрафт) | копать, тянуть блоками, каждый новый помощник — новый «моб»-союзник, репка — гигантский воксель |
-| Теремок | обби/конструктор (Роблокс) | звери строят терем по-тайкуну, медведь = «краш сервера» |
-| Курочка Ряба | 8-бит экшен (Мегамен) | золотое яйцо — босс-ран, мышка — финальный босс |
-| Маша и медведь | стелс | короб с пирожками, спрятаться от взгляда медведя |
-| Гуси-лебеди | раннер | побег по дорожкам: печка, яблоня, речка — укрытия-бонусы |
-| Морозко | восхождение (как Celeste) | холод = шкала, вежливость = бонус тепла |
-| Царевна-лягушка | данжен (как Zelda) | матрёшка-подземелье: дуб → сундук → заяц → утка → яйцо → игла |
-| Иван-царевич и Серый волк | бит-эм-ап + гонка на волке (Battletoads) | турбо-туннель на волке, жар-птица — бонус |
-| Волк и семеро козлят | tower defense | дверь и голос волка — волны атак |
-| По щучьему велению | картинг | печь едет сама, вёдра — нитро |
-| Сестрица Алёнушка и братец Иванушка | головоломка с выбором | не пей из копытца — развилки |
-| Три медведя | escape room | три стула, три миски, три кровати — уровни |
-| Лиса и журавль | кооп split-screen | кувшин и тарелка — разные механики двух игроков |
-| Василиса Прекрасная и Баба-Яга | выживание/крафт | задания Яги — квесты, куколка — помощник |
+| The Turnip (Repka) | Cube voxel world (Minecraft-like) | dig, pull block by block, each helper joins as an ally mob, turnip = giant voxel |
+| Teremok | Obby / builder (Roblox-like) | animals build the tower tycoon-style; bear = "server crash" |
+| Speckled Hen (Kurochka Ryaba) | 8-bit action (Mega Man-like) | golden egg = boss run, mouse = final boss |
+| Masha and the Bear | Stealth | pie basket cover, hide from the bear's sight cone |
+| Swan Geese | Endless runner | lane escape: stove, apple tree, milk river = shelter powerups |
+| Morozko (Father Frost) | Precision climber (Celeste-like) | cold meter = stamina bar, politeness = warmth buff |
+| The Frog Princess | Top-down dungeon (Zelda-like) | nested dungeon: oak -> chest -> hare -> duck -> egg -> needle |
+| Ivan Tsarevich & Grey Wolf | Beat-em-up + wolf race (Battletoads-like) | turbo tunnel ride on the wolf, firebird = bonus |
+| The Wolf & Seven Kids | Tower defense | door & wolf voice disguise = attack waves |
+| By the Pike's Wish | Kart racer | self-driving stove, water buckets = nitro boost |
+| Alenushka & Ivanushka | Choice puzzle | branching paths around the enchanted hoofprints |
+| The Three Bears | Escape room | three chairs, three bowls, three beds = puzzle stages |
+| The Fox and the Crane | Co-op split-screen | pitcher vs flat plate = asymmetric two-player mechanics |
+| Vasilisa & Baba Yaga | Survival / crafting | Yaga's chores = quests, helper doll = companion |
 
-## Мировые
-| Сказка | Стиль | Почему ложится |
+## World Tales
+| Story | Game Style | Why It Fits |
 |---|---|---|
-| Три поросёнка | build-battle + физика (как Angry Birds) | солома/доски/кирпич — прочность, волк — «выстрел» |
-| Джек и бобовый стебель | вертикальный скроллер | стебель вверх, замок великана — босс |
-| Красная Шапочка | лабиринт (Пакман) | лес-лабиринт, волк-охотник, корзинка — счёт |
-| Гензель и Гретель | лабиринт с крошками | крошки = точки, ведьмин дом — бонус-ловушка |
-| Золушка | ритм-игра | бал = ритм, полночь = таймер |
-| Черепаха и заяц | «анти-скоростной» платформер | скорость проигрывает упорству |
-| Белоснежка | шахты/крафт | гномы-копатели, яблоко — дебафф |
-| Кот в сапогах | 8-бит экшен/Castlevania | замок людоеда, превращения — оружия |
-| Бременские музыканты | ритм-стек | звери встают пирамидой — комбо |
-| Аладдин | акробатический платформер (как Prince of Persia) | ковёр, лампа, ловушки дворца |
-| Пиноккио | бит-эм-ап | уровень «в ките», нос — индикатор вранья |
-| Пряничный человечек | раннер | ближайший родственник «Колобка» |
-| Момотаро | пати-RPG | пёс, обезьяна, фазан — классы |
-| Ананси | платформер с паутиной-крюком | хитрец-паук, крюк-кошка |
-| Гадкий утёнок | Flappy-полёт | рост — длина полёта |
-| Рапунцель | вертикальная башня | коса — канат-подъём |
+| Three Little Pigs | Build-battle + physics (Angry Birds-like) | straw / wood / brick durability, wolf = projectile blast |
+| Jack and the Beanstalk | Vertical scroller | climbing the stalk, giant's castle = boss stage |
+| Little Red Riding Hood | Maze arcade (Pac-Man-like) | forest labyrinth, wolf hunter, basket = score |
+| Hansel and Gretel | Crumb maze | breadcrumbs = dots, witch's cottage = trap bonus |
+| Cinderella | Rhythm game | royal ball = beat track, midnight = countdown timer |
+| The Tortoise and the Hare | Anti-speed platformer | reckless speed loses to steady persistence |
+| Snow White | Mining / crafting | dwarf miners, poisoned apple = debuff |
+| Puss in Boots | 8-bit action (Castlevania-like) | ogre's castle, shape-shifting = boss weapon phases |
+| Bremen Town Musicians | Rhythm stack | animals stack into a pyramid = combo multiplier |
+| Aladdin | Acrobatic platformer (Prince of Persia-like) | magic carpet, lamp, palace traps |
+| Pinocchio | Beat-em-up | "inside the whale" stage, nose = lie meter |
+| The Gingerbread Man | Endless runner | classic chase runner cousin to Kolobok |
+| Momotaro | Party RPG | dog, monkey, pheasant = party classes |
+| Anansi | Grappling-hook platformer | clever spider with web-hook swings |
+| The Ugly Duckling | Flappy flyer | growth = flight distance |
+| Rapunzel | Vertical tower climb | hair braid = grapple rope |
 
-## Топ для старта
-Репка × кубы · Теремок × обби · Три поросёнка × физика · Джек × вертикаль · Царевна-лягушка × данжен · Гуси-лебеди × раннер.
+## Top Picks to Start
+Turnip × Voxels · Teremok × Obby · Three Little Pigs × Physics · Jack × Vertical Scroller · Frog Princess × Dungeon · Swan Geese × Runner.

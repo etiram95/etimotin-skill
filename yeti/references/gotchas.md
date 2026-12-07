@@ -1,35 +1,35 @@
-# Грабли, на которые уже наступили
+# Known Pitfalls & Fixes (Production Lessons)
 
-- `ffmpeg zoompan` ломает длительность (на перекодированном материале −60%). Punch-in: вырезать окно → постоянный crop+scale → склеить.
-- Пайп mjpeg даёт `yuvj420p` → нужен `-vf scale=in_range=pc:out_range=tv,format=yuv420p`.
-- Палитры смешиваются в `rgb(...)`-строки → функция цвета должна понимать и `#hex`, и `rgb()`, иначе NaN = чёрные кроны/трава.
-- Текст по кривой справа-налево рисуется вверх ногами → «лента тянется изо рта»: первая буква ведёт, поворот +π. В узком кадре — текстовым блоком.
-- Узкие буквы (Е) прячутся за соседями при наклоне и толстой обводке → без skew, с трекингом.
-- Широкий переход палитр может «задеть» соседнюю сцену → граница зоны после конца сцены.
-- `transition_glitch` и любые кроссфейды съедают время — пересчитывать таймкоды по факту длительности.
-- Длительность реплики TTS ≠ слот: мерить речь (порог огибающей), перегенерировать короткую версию.
-- Gemini TTS иногда выкидывает слово — проверять расшифровкой.
-- Gemini-ревью видео: «слышит» слова песни, которых нет (берёт с экрана), сжимает таймкоды — использовать как подсказку.
-- zsh не делит `$var` на слова и падает на пустом шаблоне `*` → скрипты на bash.
-- HF CDN (cdn-lfs.huggingface.co) в этой сети не резолвится → локальный Whisper с HF не скачать; Azure (openai-whisper) работает.
-- Шум с двойным hp() режет слух → лёгкий lp(2) на шине.
-- В рилсах карточка зоны в первые 2.6 с конфликтует с хуком → пропускать её.
-- AAC при сжатии поднимает пики на 1–1.5 дБ: в `build.sh` стоит `volume=0.89`; если `max_volume` всё равно выше −0.5 дБ, ставь 0.82.
-- Время слова по доле букв в тексте субтитров врёт, если произносится иначе («Opus 5.5» ↔ «Опус пять-пять»), и не учитывает паузы. Правильно: доля в произносимом тексте → время по накопленной «звучащей» огибающей (`voicedTime` в `extras/promo-host/story.js`).
-- Экран/кадр не должен пустовать, пока ведущий говорит вступление к пункту: ставь заголовок, который гаснет, когда появляется первый элемент.
-- Gemini TTS читает вслух указания из `style`, если там действия («bark once, then call» → так и произнесёт). В `style` — только описание голоса («As an excited cartoon dog»); слова — в тексте реплики. Иногда ответ без аудио (finishReason OTHER) — `tts.py` повторяет до 3 раз; если не помогло, перефразируй текст.
-- Короткие эмоциональные реплики модель произносит медленно (с паузами): закладывай окна 1.5–2× от «быстрой» оценки и проверяй длительность речи (обрезка как в `audio.py`) до сборки.
-- `pad()`/инструменты возвращают звук длиннее `dur` (хвост): умножать на огибающую только массивом длины `len(x)` или через `dec(x, k)`, иначе ошибка broadcast.
-- Камера, привязанная к движущемуся объекту, должна брать позицию из той же чистой функции времени (`flightPos(t)`), а не из состояния объекта: порядок вызовов в кадре иначе даёт сдвиг на кадр.
-- Вертикаль в 3D: при отодвигании камеры масштабируй расстояние только по горизонтали (xz), иначе на ракурсе снизу камера уходит под землю.
-- three.js: из `file://` не грузятся ES-модули — нужна классическая сборка `three.min.js` (последняя версия с ней — r159, `npm pack three@0.159.0`).
-- Минимизация текстур: `NearestFilter` для увеличения + `NearestMipmapLinearFilter` с мипмапами для уменьшения — пиксельно вблизи и без ряби вдали.
+- `ffmpeg zoompan` breaks clip duration (−60% on re-encoded footage). For punch-ins: cut window -> fixed `crop+scale` -> concat.
+- MJPEG pipe yields `yuvj420p` -> always pass `-vf scale=in_range=pc:out_range=tv,format=yuv420p`.
+- Blended palettes produce `rgb(...)` strings -> color parser must handle both `#hex` and `rgb()`, otherwise `NaN` turns grass/foliage black.
+- Right-to-left curved text renders upside down -> "ribbon flowing from mouth": first letter leads, rotate `+π`. In narrow vertical frames, render as a text block instead.
+- Narrow letters (e.g. `E`) clip behind neighbors when skewed with thick outlines -> avoid skew, add letter tracking.
+- Wide palette transitions can bleed into the adjacent scene -> place zone boundary after the scene ends.
+- `transition_glitch` and crossfades eat timeline duration -> recalculate timestamps from actual concatenated length.
+- TTS clip duration ≠ time slot: measure actual speech bounds (envelope threshold) and regenerate a shorter take if needed.
+- Gemini TTS occasionally drops a word -> always verify via transcription.
+- Gemini video review: hallucinates sung lyrics (reads on-screen text) and compresses timestamps -> use only as hints.
+- `zsh` does not split `$var` on whitespace and fails on unmatched globs `*` -> write shell scripts in `bash`.
+- HuggingFace CDN (`cdn-lfs.huggingface.co`) may be unreachable in restricted networks -> skip HF-hosted local Whisper weights when blocked; API/Azure endpoints work.
+- Noise filtered with double `hp()` sounds harsh -> add a gentle `lp(2)` on the noise bus.
+- In reels, a zone card during the first 2.6 s clashes with the hook banner -> suppress zone cards in reel intros.
+- AAC encoding raises peaks by 1–1.5 dB: `build.sh` applies `volume=0.89`; if `max_volume` still exceeds −0.5 dB, drop to `0.82`.
+- Estimating word timestamps by character share in subtitles drifts when spoken differently ("Opus 5.5" vs "Opus five point five") and ignores pauses. Correct method: character share in *spoken* text mapped to cumulative voiced envelope (`voicedTime` in `extras/promo-host/story.js`).
+- Never leave the screen blank while the host introduces a section: show a section title that fades out when the first element appears.
+- Gemini TTS reads stage directions aloud if placed in `style` ("bark once, then call" gets spoken verbatim). Keep `style` strictly vocal ("As an excited cartoon dog"); put spoken words in the text field. If audio comes back empty (`finishReason OTHER`), `tts.py` retries up to 3 times; if it persists, rephrase the line.
+- Short emotional lines are delivered slowly (with pauses): budget 1.5–2× your fast estimate and verify speech duration (trimming as in `audio.py`) before final assembly.
+- `pad()` / instruments return tails longer than `dur`: multiply envelopes using `len(x)` or `dec(x, k)`, otherwise numpy throws a broadcast error.
+- A camera tracking a moving object must read position from the same pure time function (`flightPos(t)`), not cached object state: call order within a frame otherwise creates a 1-frame lag.
+- Vertical mode in 3D: when pulling the camera back, scale distance horizontally (`xz`) only, otherwise low-angle shots sink underground.
+- `three.js`: ES modules fail to load from `file://` URLs -> bundle the classic UMD build `three.min.js` (last release with it is r159, `npm pack three@0.159.0`).
+- Texture filtering: `NearestFilter` for magnification + `NearestMipmapLinearFilter` with mipmaps for minification — crisp pixels up close, zero shimmering at distance.
 
-## Один рилс из всей серии (2026-10-27)
-- Склеивать готовые part-рилсы нельзя: в них хуки, «Часть N/4» и «Часть N+1 →». Рендер всей серии вертикалью `KFMT=v KPART=0`, затем `~/ютуб_скилл/one_reel.py` ускоряет паузы (×1.25–1.3, atempo держит тон), реплики и песни 1:1, субтитры пересчитываются.
-- Gemini TTS EN коверкает «Kolobok» (Kookaburra) — писать «Ko-lo-bok». Слово «quick» в style может прозвучать вслух — не ставить его в конец стиля.
-- ffmpeg alimiter не срезал float-пики >1 из audio_*.wav — громкость ставить loudnorm (I=-16, TP=-1.5). Пик проверять по стерео (ebur128 peak), не по моно-даунмиксу: `-ac 1` суммирует каналы и завышает.
+## Single Reel from Full Episode (2026-10-27)
+- Never concat pre-cut part reels: they contain intro hooks, "Part N/4", and "Part N+1 ->". Render the full episode in vertical (`KFMT=v KPART=0`), then use `tools/one_reel.py` to speed up pauses (`×1.25–1.3`, `atempo` preserves pitch), keep dialogue/songs `1:1`, and recalculate subtitles.
+- Gemini TTS EN mispronounces "Kolobok" (reads as Kookaburra) -> spell phonetically as `"Ko-lo-bok"`. Avoid ending `style` with `"quick"` as the model may speak it aloud.
+- `ffmpeg alimiter` can miss float peaks > 1.0 in `audio_*.wav` -> normalize with `loudnorm` (`I=-16, TP=-1.5`). Check stereo peaks (`ebur128` true peak), not mono downmix (`-ac 1` sums channels and inflates peaks).
 
-## Персонажи (survival ep1, 2026-10-27)
-- Руки героя почти весь ролик были за спиной: arm() вёл положительный угол вперёд, а позы были написаны отрицательными углами. Одна конвенция «+ = к лицу» для рук и ног + тест-лист поз в обе стороны.
-- Направление героя/собаки ставилось вручную в каждой сцене → смотрели мимо цели, собака «мерцала» разворотами. Считать dir от цели; разворот только на краях пути. Подробно — eti-motion, раздел «Персонажи».
+## Characters (Survival Ep. 1, 2026-10-27)
+- Hero arms stayed behind the back across most of the video: `arm()` mapped positive angles forward, but poses used negative angles. Enforce one convention ("+ = toward face") for arms and legs + render a two-way pose sheet.
+- Hero/dog facing was set manually per scene -> characters missed targets and the dog flickered left/right. Compute `dir` from target; turn only at path endpoints. See `eti-motion`, Characters section.
