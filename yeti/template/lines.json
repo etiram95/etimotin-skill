@@ -1,0 +1,226 @@
+{
+ "_doc": "Сюжетный файл: голоса (Gemini TTS), когда и сколько звучит каждая реплика (at, max, semi=полутоны, gain), тексты субтитров (sub_*), строки песни для субтитров (songs).",
+ "langs": [
+  "ru",
+  "en"
+ ],
+ "voice": {
+  "n1": {
+   "voice": "Charon",
+   "style": "Like a warm, unhurried fairy-tale storyteller",
+   "ru": "Жили-были дед да баба.",
+   "en": "Once upon a time, there lived a grandpa and a grandma.",
+   "sub_ru": "Жили-были дед да баба.",
+   "sub_en": "Once upon a time, there lived\na grandpa and a grandma.",
+   "at": 0.5,
+   "max": 5.6,
+   "semi": 0,
+   "gain": 1.0
+  },
+  "n2": {
+   "voice": "Charon",
+   "style": "Like a warm fairy-tale storyteller, lively",
+   "ru": "По амбару помела, по сусекам поскребла...",
+   "en": "Grandma swept the barn and scraped the flour bin...",
+   "sub_ru": "По амбару помела,\nпо сусекам поскребла…",
+   "sub_en": "Grandma swept the barn\nand scraped the flour bin…",
+   "at": 6.45,
+   "max": 3.8,
+   "semi": 0,
+   "gain": 1.0
+  },
+  "kuda": {
+   "voice": "Kore",
+   "style": "As a startled old grandma shouting",
+   "ru": "Куда?!",
+   "en": "Where to?!",
+   "sub_ru": "— Куда?!",
+   "sub_en": "— Where to?!",
+   "at": 10.72,
+   "max": 1.15,
+   "semi": 2,
+   "gain": 0.85
+  },
+  "hare": {
+   "voice": "Puck",
+   "style": "As a squeaky, cocky cartoon hare, fast",
+   "ru": "Колобок, колобок, я тебя съем!",
+   "en": "Kolobok, Kolobok, I'll eat you up!",
+   "sub_ru": "— Колобок, колобок,\nя тебя съем!",
+   "sub_en": "— Kolobok, Kolobok,\nI'll eat you up!",
+   "at": 19.3,
+   "max": 1.95,
+   "semi": 3,
+   "gain": 0.95
+  },
+  "wolf": {
+   "voice": "Fenrir",
+   "style": "As a growling, menacing cartoon wolf, short and snappy",
+   "ru": "Я тебя съем!",
+   "en": "I'll eat you up!",
+   "sub_ru": "— Я тебя съем!",
+   "sub_en": "— I'll eat you up!",
+   "at": 30.8,
+   "max": 2.6,
+   "semi": -2,
+   "gain": 1.0
+  },
+  "bear": {
+   "voice": "Algenib",
+   "style": "As a huge roaring cartoon bear, very low and loud",
+   "ru": "Я тебя съем!",
+   "en": "I'll eat you up!",
+   "sub_ru": "— Я тебя съем!",
+   "sub_en": "— I'll eat you up!",
+   "at": 40.85,
+   "max": 2.25,
+   "semi": -3,
+   "gain": 1.1,
+   "semi_en": -2
+  },
+  "fox1": {
+   "voice": "Aoede",
+   "style": "As a sly, sweet, flattering cartoon fox, purring, saying every word",
+   "ru": "Ах, Колобок! Какой ты румяный!",
+   "en": "Oh, Kolobok, how rosy you are!",
+   "sub_ru": "— Ах, Колобок,\nкакой ты румяный!",
+   "sub_en": "— Oh, Kolobok,\nhow rosy you are!",
+   "at": 50.1,
+   "max": 3.3,
+   "semi": 1,
+   "gain": 0.95
+  },
+  "fox2": {
+   "voice": "Aoede",
+   "style": "As a sly, sweet cartoon fox, lively and fairly quick",
+   "ru": "Сядь на носок, спой ещё разок!",
+   "en": "Sit on my nose, sing once more!",
+   "sub_ru": "— Сядь на носок,\nспой ещё разок!",
+   "sub_en": "— Sit on my nose,\nsing once more!",
+   "at": 53.5,
+   "max": 2.9,
+   "semi": 1,
+   "gain": 0.95
+  },
+  "am": {
+   "voice": "Aoede",
+   "style": "As a cartoon fox snapping its jaws, short and loud",
+   "ru": "Ам!",
+   "en": "Gulp!",
+   "sub_ru": "— Ам!",
+   "sub_en": "— Gulp!",
+   "at": 58.4,
+   "max": 0.7,
+   "semi": 0,
+   "gain": 1.0
+  },
+  "n3": {
+   "voice": "Charon",
+   "style": "Like a warm fairy-tale storyteller closing the book, with a smile",
+   "ru": "Тут и сказке конец.",
+   "en": "And that's the end of the tale.",
+   "sub_ru": "Тут и сказке конец.",
+   "sub_en": "And that's the end of the tale.",
+   "at": 61.6,
+   "max": 2.35,
+   "semi": 0,
+   "gain": 1.0
+  }
+ },
+ "songs": {
+  "ru": [
+   [
+    21.2,
+    22.8,
+    "♪ Я Колобок, Колобок! ♪"
+   ],
+   [
+    22.8,
+    24.4,
+    "♪ Я от дедушки ушёл, ♪"
+   ],
+   [
+    24.4,
+    26.0,
+    "♪ я от бабушки ушёл, ♪"
+   ],
+   [
+    26.0,
+    27.6,
+    "♪ и от тебя, заяц, уйду! ♪"
+   ],
+   [
+    32.8,
+    33.6,
+    "♪ Я от дедушки ушёл, я от бабушки ушёл,\nя от зайца ушёл… ♪"
+   ],
+   [
+    33.6,
+    35.2,
+    "♪ и от тебя, волк, уйду! ♪"
+   ],
+   [
+    42.4,
+    43.2,
+    "♪ Я от дедушки ушёл, я от бабушки ушёл,\nя от зайца ушёл, я от волка ушёл… ♪"
+   ],
+   [
+    43.2,
+    44.8,
+    "♪ и от тебя, медведь, уйду! ♪"
+   ],
+   [
+    56.8,
+    58.35,
+    "♪ Я Колобок, Ко… ♪"
+   ]
+  ],
+  "en": [
+   [
+    21.2,
+    22.8,
+    "♪ I'm Kolobok, Kolobok! ♪"
+   ],
+   [
+    22.8,
+    24.4,
+    "♪ I ran away from Grandpa, ♪"
+   ],
+   [
+    24.4,
+    26.0,
+    "♪ I ran away from Grandma, ♪"
+   ],
+   [
+    26.0,
+    27.6,
+    "♪ and I'll run away from you, Hare! ♪"
+   ],
+   [
+    32.8,
+    33.6,
+    "♪ I ran from Grandpa, I ran from Grandma,\nI ran from the Hare… ♪"
+   ],
+   [
+    33.6,
+    35.2,
+    "♪ and I'll run from you, Wolf, too! ♪"
+   ],
+   [
+    42.4,
+    43.2,
+    "♪ I ran from Grandpa, from Grandma,\nfrom the Hare, from the Wolf… ♪"
+   ],
+   [
+    43.2,
+    44.8,
+    "♪ and I'll run from you, Bear, too! ♪"
+   ],
+   [
+    56.8,
+    58.35,
+    "♪ I'm Kolobok, Ko… ♪"
+   ]
+  ]
+ }
+}

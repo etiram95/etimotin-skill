@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Репка</title>
+<style>@font-face{font-family:Px;src:url(fonts/PressStart2P.ttf)}html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="vendor/three.min.js"></script>
+<script src="story.js"></script>
+<script>
+// просмотр: ?t=12.5 — один кадр, ?play — в реальном времени
+const q=new URLSearchParams(location.search);
+window.addEventListener('kolobok-ready',()=>{
+  if(q.has('play')){const s=performance.now();(function f(){renderAt(((performance.now()-s)/1000)%DUR);requestAnimationFrame(f)})()}
+  else renderAt(parseFloat(q.get('t')||'0'));
+});
+</script></body></html>

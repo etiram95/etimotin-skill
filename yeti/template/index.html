@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Колобок</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="story.js"></script>
+<script>
+// preview: ?t=12.5 shows one frame, ?play plays in realtime
+const q=new URLSearchParams(location.search);
+window.addEventListener('kolobok-ready',()=>{
+  if(q.has('play')){const s=performance.now();(function f(){renderAt(((performance.now()-s)/1000)%DUR);requestAnimationFrame(f)})()}
+  else renderAt(parseFloat(q.get('t')||'0'));
+});
+</script></body></html>

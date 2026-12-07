@@ -1,0 +1,354 @@
+{
+ "voice": {
+  "h1": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "The old water tower at the edge of town has stood empty for thirty years.",
+   "sub": "The old *water tower* at the edge of town has stood empty for thirty years.",
+   "pre": 0
+  },
+  "h2": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Tonight, it's the only thing still standing above the flood.",
+   "sub": "Tonight, it's the only thing still standing above the !flood.",
+   "pre": 0
+  },
+  "h3": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "And at exactly three ten every morning, the water climbs another forty centimetres. As if someone upstream is turning a tap.",
+   "sub": "And at exactly *3:10* every morning, the water climbs another 40 centimetres. As if someone upstream is turning a tap.",
+   "pre": 0
+  },
+  "d1a": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "It's a quarter past eleven. You're on the late walk with Scout, and he won't stop pacing.",
+   "sub": "It's a quarter past eleven. You're on the late walk with *Scout*, and he won't stop pacing.",
+   "pre": 1.4
+  },
+  "d1b": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Then every phone in the street screams at once.",
+   "sub": "Then every phone in the street !screams at once.",
+   "pre": 0
+  },
+  "d1c": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "The lower dam has failed. A wave is coming down the valley. Twenty-five minutes.",
+   "sub": "The lower dam has failed. A wave is coming down the valley. *25* minutes.",
+   "pre": 0
+  },
+  "d1d": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Your car is three hundred metres away, in the railway underpass. Every part of you wants to run to it.",
+   "sub": "Your car is 300 metres away, in the railway underpass. Every part of you wants to run to it.",
+   "pre": 0
+  },
+  "d1e": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Don't. Fifteen centimetres of moving water knocks an adult off their feet. Thirty floats a car. Sixty carries off an SUV.",
+   "sub": "!Don't. 15 centimetres of moving water knocks an adult off their feet. 30 floats a car. 60 carries off an SUV.",
+   "pre": 0
+  },
+  "d1f": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "The rule is simple. Go up, not out.",
+   "sub": "The rule is simple. Go *up,* not out.",
+   "pre": 0
+  },
+  "d1g": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "The tower door is rusted, but it opens. Thirty-two metres. One hundred and sixty-eight steps. Scout takes them two at a time.",
+   "sub": "The tower door is rusted, but it opens. 32 metres. *168* steps. Scout takes them two at a time.",
+   "pre": 0
+  },
+  "d1h": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "At eleven forty-one, the wave hits.",
+   "sub": "At 23:41, the !wave hits.",
+   "pre": 1.0
+  },
+  "d1i": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Brown water swallows the first landing in six minutes.",
+   "sub": "Brown water swallows the first landing in *six* minutes.",
+   "pre": 0
+  },
+  "d1j": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Below you, headlights stall in the underpass. A man climbs onto the roof of his car. That was almost you.",
+   "sub": "Below you, headlights stall in the underpass. A man climbs onto the roof of his car. That was almost *you.*",
+   "pre": 0
+  },
+  "d1k": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "You stop on landing five, twenty metres up. Every hour, you scratch the waterline into the brick.",
+   "sub": "You stop on landing five, 20 metres up. Every hour, you scratch the *waterline* into the brick.",
+   "pre": 0
+  },
+  "d1l": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "At half past one, it peaks. Six point four metres.",
+   "sub": "At half past one, it peaks. *6.4* metres.",
+   "pre": 0
+  },
+  "d2a": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Morning. Time to count.",
+   "sub": "Morning. Time to *count.*",
+   "pre": 1.4
+  },
+  "d2b": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "One and a half litres of water. Two protein bars. A pouch of dog treats. A phone with thirty four percent battery, and no signal.",
+   "sub": "1.5 litres of water. Two protein bars. A pouch of dog treats. A phone with 34% battery, and *no signal.*",
+   "pre": 0
+  },
+  "d2c": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "You're standing in a water tower, surrounded by water. And you can't drink a drop of it.",
+   "sub": "You're standing in a water tower, surrounded by water. And you can't drink a !drop of it.",
+   "pre": 0
+  },
+  "d2d": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Floodwater carries fuel, sewage, and everything the town kept under the sink. Not one sip.",
+   "sub": "Floodwater carries fuel, sewage, and everything the town kept under the sink. Not one !sip.",
+   "pre": 0
+  },
+  "d2e": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "But the roof hatch has a tarp. Three square metres. One millimetre of rain on one square metre is one litre.",
+   "sub": "But the roof hatch has a tarp. Three square metres. 1 millimetre of rain on 1 square metre is *1 litre.*",
+   "pre": 0
+  },
+  "d2f": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Eight millimetres of drizzle that afternoon. Eleven litres in your bottles.",
+   "sub": "8 millimetres of drizzle that afternoon. *11 litres* in your bottles.",
+   "pre": 0
+  },
+  "d3a": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Two in the morning. Scout's ears go up before you hear anything.",
+   "sub": "2 a.m. Scout's *ears* go up before you hear anything.",
+   "pre": 1.4
+  },
+  "d3b": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "A single green light crosses the drowned town. North to south. No engine.",
+   "sub": "A single *green light* crosses the drowned town. North to south. No engine.",
+   "pre": 0
+  },
+  "d3c": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "At three ten, the waterline jumps. Forty centimetres in twenty minutes.",
+   "sub": "At 3:10, the waterline jumps. !40 centimetres in 20 minutes.",
+   "pre": 0
+  },
+  "d3d": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "You start a log. Time. Light. Level.",
+   "sub": "You start a *log.* Time. Light. Level.",
+   "pre": 0
+  },
+  "d3e": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Afternoon. Helicopters work the rooftops two kilometres east. Nobody looks at an old tower.",
+   "sub": "Afternoon. Helicopters work the rooftops 2 kilometres east. *Nobody* looks at an old tower.",
+   "pre": 1.0
+  },
+  "d3f": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "So by day, you hang the orange tarp from the top window. By night, the torch. Three flashes. A pause. Three again.",
+   "sub": "So by day, you hang the orange tarp from the top window. By night, the torch. *Three* flashes. A pause. Three again.",
+   "pre": 0
+  },
+  "d3g": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Three of anything means help. Three flashes, three whistles, three fires.",
+   "sub": "Three of anything means *help.* Three flashes, three whistles, three fires.",
+   "pre": 0
+  },
+  "d3h": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Three helicopters that day. None of them stops.",
+   "sub": "Three helicopters that day. !None of them stops.",
+   "pre": 0
+  },
+  "d4a": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Night four. Same minute. Same forty centimetres.",
+   "sub": "Night four. Same minute. Same *40* centimetres.",
+   "pre": 1.4
+  },
+  "d4b": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "You go down to check the mark. On landing three, Scout plants his feet and won't move.",
+   "sub": "You go down to check the mark. On landing three, *Scout* plants his feet and won't move.",
+   "pre": 0
+  },
+  "d4c": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "The step below him is gone. Collapsed, under brown water you can't see through.",
+   "sub": "The step below him is !gone. Collapsed, under brown water you can't see through.",
+   "pre": 0
+  },
+  "d4d": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Never step where you can't see the bottom. Floods lift manhole covers and break floors.",
+   "sub": "Never step where you can't see the *bottom.* Floods lift manhole covers and break floors.",
+   "pre": 0
+  },
+  "d5a": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Night five. The green light doesn't pass. It stops. Right at the tower.",
+   "sub": "Night five. The green light doesn't pass. It *stops.* Right at the tower.",
+   "pre": 1.4
+  },
+  "d5b": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Scout runs down to the waterline, barking. A man in a soaked hi-vis jacket sits in a rowing boat. A green headlamp.",
+   "sub": "Scout runs down to the waterline, barking. A man in a soaked hi-vis jacket sits in a rowing boat. A *green headlamp.*",
+   "pre": 0
+  },
+  "d5c": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "He scratches Scout's ears. He leaves a dry bag on the step. Four litres of water.",
+   "sub": "He scratches Scout's ears. He leaves a dry bag on the step. *Four litres* of water.",
+   "pre": 0
+  },
+  "d5d": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "And one sentence. Don't be here on the seventh night.",
+   "sub": "And one sentence. Don't be here on the !seventh night.",
+   "pre": 0
+  },
+  "d5e": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Then he rows north. Towards the upper reservoir.",
+   "sub": "Then he rows north. Towards the upper *reservoir.*",
+   "pre": 0
+  },
+  "d6a": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Day six. Through the roof hatch, one bar of signal. Forty seconds.",
+   "sub": "Day six. Through the roof hatch, *one bar* of signal. 40 seconds.",
+   "pre": 1.4
+  },
+  "d6b": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "A county alert. Upper reservoir at ninety-eight percent. Manual gate releases continuing.",
+   "sub": "A county alert. Upper reservoir at !98%. Manual gate releases continuing.",
+   "pre": 0
+  },
+  "d6c": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Now the log makes sense. Every night he rows up to the dam and opens the gates by hand. A little water at three ten, so the whole lake doesn't come at once.",
+   "sub": "Now the log makes sense. Every night he rows up to the dam and opens the gates *by hand.* A little water at 3:10, so the whole lake doesn't come at once.",
+   "pre": 0
+  },
+  "d6d": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Your phone is at nine percent. Airplane mode. You check it only at the top, once every six hours.",
+   "sub": "Your phone is at 9%. *Airplane mode.* You check it only at the top, once every six hours.",
+   "pre": 0
+  },
+  "d7a": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "The seventh night. Two o'clock. No green light.",
+   "sub": "The seventh night. 2:00. No !green light.",
+   "pre": 1.6
+  },
+  "d7b": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Ten past three. And no rise.",
+   "sub": "3:10. And no *rise.*",
+   "pre": 0.6
+  },
+  "d7c": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Then the water starts climbing. And it doesn't stop. Forty centimetres. Ninety. A metre and a half.",
+   "sub": "Then the water starts climbing. And it doesn't !stop. 40 centimetres. 90. A metre and a half.",
+   "pre": 0.6
+  },
+  "d7d": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Out of the dark, a boat drifts in and bumps against your landing.",
+   "sub": "Out of the dark, a *boat* drifts in and bumps against your landing.",
+   "pre": 0
+  },
+  "d7e": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "It's his boat. The headlamp is still burning. The boat is empty.",
+   "sub": "It's his boat. The headlamp is still burning. The boat is !empty.",
+   "pre": 0
+  },
+  "d7f": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Scout starts to howl.",
+   "sub": "Scout starts to *howl.*",
+   "pre": 0.4
+  },
+  "o1": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Do you stay in a tower the water is climbing, or row north to find him? Tell me what you'd do.",
+   "sub": "Do you stay in a tower the water is climbing, or row north to find him? Tell me what *you'd* do.",
+   "pre": 1.2
+  },
+  "o2": {
+   "voice": "Charon",
+   "style": "Calm, low, steady survival instructor telling a true story, warm and unhurried",
+   "en": "Episode two. The boat came back empty.",
+   "sub": "Episode two. The boat came back *empty.*",
+   "pre": 0.4
+  }
+ }
+}

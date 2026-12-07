@@ -1,0 +1,157 @@
+{
+ "_doc": "Сюжетный файл: голоса (Gemini TTS), когда и сколько звучит каждая реплика (at, max, semi=полутоны, gain), тексты субтитров (sub_*), строки песни для субтитров (songs).",
+ "langs": [
+  "ru",
+  "en"
+ ],
+ "voice": {
+  "n1": {
+   "voice": "Charon",
+   "style": "Like a warm, lively fairy-tale storyteller",
+   "ru": "Посадил дед репку.",
+   "en": "Grandpa planted a turnip.",
+   "sub_ru": "Посадил дед репку.",
+   "sub_en": "Grandpa planted a turnip.",
+   "at": 7.4,
+   "max": 2.2,
+   "semi": 0,
+   "gain": 1.0
+  },
+  "n2": {
+   "voice": "Charon",
+   "style": "Like a warm, lively fairy-tale storyteller, amazed",
+   "ru": "Выросла репка большая-пребольшая!",
+   "en": "The turnip grew big, really, really big!",
+   "sub_ru": "Выросла репка большая-пребольшая!",
+   "sub_en": "The turnip grew big, really, really big!",
+   "at": 11.6,
+   "max": 3.6,
+   "semi": 0,
+   "gain": 1.0
+  },
+  "n3": {
+   "voice": "Charon",
+   "style": "Like a warm, lively fairy-tale storyteller, a bit funny",
+   "ru": "Тянет-потянет — вытянуть не может!",
+   "en": "He pulls and pulls, but it won't budge!",
+   "sub_ru": "Тянет-потянет — вытянуть не может!",
+   "sub_en": "He pulls and pulls, but it won't budge!",
+   "at": 16.4,
+   "max": 3.0,
+   "semi": 0,
+   "gain": 1.0
+  },
+  "d1": {
+   "voice": "Algenib",
+   "style": "As a cheerful old grandpa calling loudly across the yard",
+   "ru": "Бабка, помогай!",
+   "en": "Grandma, help!",
+   "sub_ru": "Бабка, помогай!",
+   "sub_en": "Grandma, help!",
+   "at": 20.9,
+   "max": 2.0,
+   "semi": -1,
+   "gain": 1.0
+  },
+  "b1": {
+   "voice": "Kore",
+   "style": "As a kind old grandma calling loudly",
+   "ru": "Внучка, сюда!",
+   "en": "Granddaughter, come here!",
+   "sub_ru": "Внучка, сюда!",
+   "sub_en": "Granddaughter, come here!",
+   "at": 24.1,
+   "max": 2.0,
+   "semi": 0,
+   "gain": 1.0
+  },
+  "v1": {
+   "voice": "Leda",
+   "style": "In a cheerful, bright, young voice",
+   "ru": "Жучка, ко мне!",
+   "en": "Zhuchka! Here, girl!",
+   "sub_ru": "Жучка, ко мне!",
+   "sub_en": "Zhuchka! Here, girl!",
+   "at": 27.3,
+   "max": 2.0,
+   "semi": 2,
+   "gain": 1.0
+  },
+  "z1": {
+   "voice": "Fenrir",
+   "style": "As an excited, happy cartoon dog, clearly",
+   "ru": "Гав! Кошка! Сюда!",
+   "en": "Woof! Kitty, come!",
+   "sub_ru": "Гав! Кошка!",
+   "sub_en": "Woof! Kitty, come!",
+   "at": 30.5,
+   "max": 2.0,
+   "semi": 1,
+   "gain": 1.0
+  },
+  "k1": {
+   "voice": "Aoede",
+   "style": "As a sly, playful cartoon cat, quick",
+   "ru": "Мяу! Мышка, выручай!",
+   "en": "Meow! Mouse, help us!",
+   "sub_ru": "Мяу! Мышка, выручай!",
+   "sub_en": "Meow! Mouse, help us!",
+   "at": 33.7,
+   "max": 1.9,
+   "semi": 1,
+   "gain": 1.0
+  },
+  "m1": {
+   "voice": "Puck",
+   "style": "As a tiny, squeaky, brave cartoon mouse",
+   "ru": "Пи! Иду-иду!",
+   "en": "Squeak! Coming!",
+   "sub_ru": "Пи! Иду-иду!",
+   "sub_en": "Squeak! Coming!",
+   "at": 35.7,
+   "max": 1.4,
+   "semi": 5,
+   "gain": 1.0
+  },
+  "n4": {
+   "voice": "Charon",
+   "style": "Like a warm, lively fairy-tale storyteller, fast and rhythmic, building excitement",
+   "ru": "Мышка за кошку, кошка за Жучку, Жучка за внучку, внучка за бабку, бабка за дедку, дедка за репку!",
+   "en": "Mouse holds cat, cat holds dog, dog holds girl, girl holds Grandma, Grandma holds Grandpa, Grandpa holds turnip!",
+   "sub_ru": "Мышка за кошку, кошка за Жучку, Жучка за внучку,\nвнучка за бабку, бабка за дедку, дедка за репку!",
+   "sub_en": "Mouse holds cat, cat holds dog, dog holds girl,\ngirl holds Grandma, Grandma holds Grandpa, Grandpa holds turnip!",
+   "at": 38.4,
+   "max": 5.6,
+   "semi": 0,
+   "gain": 1.0
+  },
+  "n5": {
+   "voice": "Charon",
+   "style": "Like a warm, lively fairy-tale storyteller, triumphant",
+   "ru": "Тянут-потянут — и вытянули репку!",
+   "en": "They pull, and out it comes!",
+   "sub_ru": "Тянут-потянут — и вытянули репку!",
+   "sub_en": "They pull, and out it comes!",
+   "at": 44.0,
+   "max": 2.4,
+   "semi": 0,
+   "gain": 1.0
+  },
+  "n6": {
+   "voice": "Charon",
+   "style": "Like a warm, lively fairy-tale storyteller, gently",
+   "ru": "Тут и сказке конец.",
+   "en": "And that's the end of the tale.",
+   "sub_ru": "Тут и сказке конец.",
+   "sub_en": "And that's the end of the tale.",
+   "at": 55.0,
+   "max": 2.6,
+   "semi": 0,
+   "gain": 1.0
+  }
+ },
+ "songs": {
+  "ru": [],
+  "en": []
+ }
+}
